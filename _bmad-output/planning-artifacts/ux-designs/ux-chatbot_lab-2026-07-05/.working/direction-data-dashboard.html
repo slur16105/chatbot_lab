@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Direction 2 — data-dashboard</title>
+<style>
+/* ============================================================
+   Direction 2: data-dashboard — 다크 모니터링 대시보드
+   Palette:
+   - 배경(딥):        #0d1117
+   - 패널 배경:       #161b22
+   - 패널 헤더:       #1c2330
+   - 보더:            #2d333f
+   - 본문 텍스트:     #c9d1d9
+   - 보조 텍스트:     #7d8590
+   - 시안(지표):      #39c5cf
+   - 그린(정상/★):   #3fb950
+   - 옐로(경고):      #d29922
+   - 레드(에러):      #f85149
+   - 퍼플(체인):      #a371f7
+   ============================================================ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #05070b; font-family: -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; color: #c9d1d9; }
+
+.p_rationale { width: 1380px; margin: 32px auto 20px; padding: 18px 22px; border: 1px solid #2d333f; border-left: 3px solid #39c5cf; background: #0d1117; font-size: 14px; color: #a8b1bb; line-height: 1.7; }
+.p_rationale strong { display: block; margin-bottom: 6px; color: #e6edf3; }
+
+/* 브라우저 프레임 */
+.browser { width: 1380px; margin: 0 auto 60px; border: 1px solid #2d333f; border-radius: 10px; background: #0d1117; overflow: hidden; box-shadow: 0 16px 50px rgba(0,0,0,.6); }
+.i_chrome { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-bottom: 1px solid #2d333f; background: #010409; }
+.i_dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: #30363d; }
+.i_url { flex: 1; margin-left: 12px; height: 24px; padding: 0 14px; border-radius: 4px; background: #161b22; font-size: 11px; font-family: ui-monospace, "SF Mono", Menlo, monospace; color: #7d8590; line-height: 24px; }
+
+/* 앱 화면 */
+.page_lab { display: flex; flex-direction: column; height: 870px; padding: 0 20px; }
+.l_header { display: flex; align-items: center; justify-content: space-between; padding: 16px 6px; border-bottom: 1px solid #2d333f; }
+.l_title { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; color: #e6edf3; letter-spacing: 0.2px; }
+.l_live { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border: 1px solid #3fb950; border-radius: 20px; font-size: 10px; color: #3fb950; letter-spacing: 1.5px; }
+.l_live i { width: 6px; height: 6px; border-radius: 50%; background: #3fb950; }
+.l_stats { display: flex; gap: 22px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; color: #7d8590; }
+.l_stats b { color: #39c5cf; font-weight: 600; }
+
+.p_grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; flex: 1; padding: 14px 0; min-height: 0; }
+
+/* 답변 패널 = 모니터링 위젯 */
+.card_answer { display: flex; flex-direction: column; border: 1px solid #2d333f; border-radius: 6px; background: #161b22; overflow: hidden; }
+.i_head { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; border-bottom: 1px solid #2d333f; background: #1c2330; }
+.i_name { font-size: 12px; font-weight: 700; color: #e6edf3; letter-spacing: 0.5px; text-transform: uppercase; }
+.i_status { display: inline-flex; align-items: center; gap: 5px; font-family: ui-monospace, monospace; font-size: 10px; letter-spacing: 1px; }
+.i_status i { width: 7px; height: 7px; border-radius: 50%; }
+.i_status.m_ok { color: #3fb950; } .i_status.m_ok i { background: #3fb950; }
+.i_status.m_err { color: #f85149; } .i_status.m_err i { background: #f85149; }
+.i_status.m_warn { color: #d29922; } .i_status.m_warn i { background: #d29922; }
+
+.i_body { flex: 1; padding: 12px 14px; font-size: 12.5px; line-height: 1.75; color: #c9d1d9; overflow: hidden; }
+.i_label { display: block; margin: 10px 0 4px; font-family: ui-monospace, monospace; font-size: 10px; color: #7d8590; letter-spacing: 1.2px; text-transform: uppercase; }
+.i_label:first-child { margin-top: 0; }
+
+.i_sub { padding: 8px 10px; border: 1px solid #2d333f; border-radius: 4px; background: #0d1117; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; line-height: 1.8; color: #a371f7; }
+.i_sub em { font-style: normal; color: #7d8590; }
+
+.i_refs span { display: block; padding: 3px 8px; margin-bottom: 3px; border-radius: 3px; background: #0d1117; font-family: ui-monospace, monospace; font-size: 10.5px; color: #39c5cf; }
+
+.badge_loop { display: inline-flex; align-items: center; gap: 5px; margin-bottom: 8px; padding: 3px 9px; border-radius: 3px; background: rgba(63,185,80,.15); font-family: ui-monospace, monospace; font-size: 10.5px; color: #3fb950; }
+.card_answer[data-state="best"] { border-color: #3fb950; box-shadow: 0 0 0 1px rgba(63,185,80,.3); }
+
+/* 에러 상태 (Basic RAG 패널) */
+.i_error { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; gap: 10px; }
+.i_error strong { font-size: 13px; color: #f85149; }
+.i_error small { font-family: ui-monospace, monospace; font-size: 10px; color: #7d8590; }
+.btn_retry { display: inline-flex; height: 28px; align-items: center; padding: 0 14px; border: 1px solid #f85149; border-radius: 4px; background: transparent; font-size: 11px; color: #f85149; }
+
+/* 지표 푸터 — 대시보드답게 강조 */
+.i_metrics { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 1px solid #2d333f; background: #10151d; }
+.i_metrics div { padding: 8px 6px; text-align: center; border-right: 1px solid #2d333f; }
+.i_metrics div:last-child { border-right: 0; }
+.i_metrics b { display: block; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 14px; font-weight: 600; color: #39c5cf; }
+.i_metrics small { font-size: 9px; color: #7d8590; letter-spacing: 0.8px; }
+.i_metrics b.m_slow { color: #d29922; }
+.i_metrics b.m_dead { color: #f85149; }
+
+/* 공용 질문 입력 바 */
+.l_askbar { display: flex; gap: 10px; align-items: center; margin-bottom: 16px; padding: 8px; border: 1px solid #2d333f; border-radius: 6px; background: #161b22; }
+.l_prompt { font-family: ui-monospace, monospace; font-size: 13px; color: #3fb950; padding-left: 10px; }
+.i_input { flex: 1; font-size: 14px; color: #e6edf3; }
+.i_input span { color: #39c5cf; }
+.btn_send { display: inline-flex; align-items: center; height: 38px; padding: 0 24px; border: 0; border-radius: 4px; background: #39c5cf; font-size: 13px; font-weight: 700; color: #0d1117; }
+</style>
+</head>
+<body>
+
+<div class="p_rationale">
+  <strong>Direction 2 — data-dashboard (다크 모니터링 대시보드)</strong>
+  4개 파이프라인을 "동시에 관측 중인 서비스"처럼 다루는 운영 도구 감성입니다. 딥 다크 배경에 상태 LED, 모노스페이스 지표, 셀 단위 지표 푸터로 응답 시간·토큰 수를 답변만큼 중요한 1급 데이터로 승격시켰습니다. 지표 비교가 목적인 실험 세션에 가장 밀도 높은 화면입니다. (상태 변형: 2번 Basic RAG 패널 = 에러)
+</div>
+
+<div class="browser">
+  <div class="i_chrome">
+    <span class="i_dot"></span><span class="i_dot"></span><span class="i_dot"></span>
+    <span class="i_url">localhost:3000/dashboard — chatbot_lab</span>
+  </div>
+
+  <div class="page_lab">
+    <header class="l_header">
+      <h1 class="l_title">chatbot_lab — RAG 비교 실험실 <span class="l_live"><i></i>LIVE</span></h1>
+      <div class="l_stats"><span>MODEL <b>llama3.1:8b</b></span><span>EMBED <b>bge-m3</b></span><span>RUN <b>#012</b></span><span>2026-07-05 14:22 KST</span></div>
+    </header>
+
+    <main class="p_grid">
+
+      <!-- 1. Plain -->
+      <section class="card_answer">
+        <div class="i_head"><span class="i_name">1 · Plain</span><span class="i_status m_warn"><i></i>NO-DOC</span></div>
+        <div class="i_body">
+          <span class="i_label">Answer</span>
+          <p>인셉션의 감독은 크리스토퍼 놀란입니다. 미국 시카고 출신으로 기억합니다.</p>
+          <span class="i_label">Grounding</span>
+          <p style="color:#7d8590; font-size:11.5px;">근거 문서 없음 · 환각 가능성 있음</p>
+        </div>
+        <footer class="i_metrics">
+          <div><b>2.1s</b><small>⏱ 응답 시간</small></div>
+          <div><b>312</b><small>🎫 토큰 수</small></div>
+          <div><b>0</b><small>📄 참조 문서</small></div>
+        </footer>
+      </section>
+
+      <!-- 2. Basic RAG — 에러 상태 -->
+      <section class="card_answer">
+        <div class="i_head"><span class="i_name">2 · Basic RAG</span><span class="i_status m_err"><i></i>ERROR</span></div>
+        <div class="i_error">
+          <strong>응답 실패 — 다시 시도</strong>
+          <small>ERR_OLLAMA_TIMEOUT (30000ms exceeded)</small>
+          <button class="btn_retry" type="button">↻ 다시 시도</button>
+        </div>
+        <footer class="i_metrics">
+          <div><b class="m_dead">—</b><small>⏱ 응답 시간</small></div>
+          <div><b class="m_dead">—</b><small>🎫 토큰 수</small></div>
+          <div><b class="m_dead">—</b><small>📄 참조 문서</small></div>
+        </footer>
+      </section>
+
+      <!-- 3. LangChain RAG -->
+      <section class="card_answer">
+        <div class="i_head"><span class="i_name">3 · LangChain RAG</span><span class="i_status m_ok"><i></i>DONE</span></div>
+        <div class="i_body">
+          <span class="i_label">Sub-queries</span>
+          <div class="i_sub">
+            [1] 인셉션 감독? <em>→ 크리스토퍼 놀란</em><br>
+            [2] 놀란 출생 도시? <em>→ 런던</em>
+          </div>
+          <span class="i_label">Answer</span>
+          <p>크리스토퍼 놀란 감독은 영국 런던에서 태어났습니다.</p>
+          <span class="i_label">Sources</span>
+          <div class="i_refs">
+            <span>docs/크리스토퍼_놀란.md · score 0.91</span>
+            <span>docs/인셉션_2010.md · score 0.87</span>
+            <span>docs/놀란_형제.md · score 0.74</span>
+          </div>
+        </div>
+        <footer class="i_metrics">
+          <div><b>5.2s</b><small>⏱ 응답 시간</small></div>
+          <div><b>1,420</b><small>🎫 토큰 수</small></div>
+          <div><b>3</b><small>📄 참조 문서</small></div>
+        </footer>
+      </section>
+
+      <!-- 4. LangGraph RAG -->
+      <section class="card_answer" data-state="best">
+        <div class="i_head"><span class="i_name">4 · LangGraph RAG ★</span><span class="i_status m_ok"><i></i>DONE</span></div>
+        <div class="i_body">
+          <span class="badge_loop">🔄 재검색 2회</span>
+          <span class="i_label">Answer</span>
+          <p>인셉션(2010)의 감독 크리스토퍼 놀란은 1970년 영국 런던 웨스트민스터에서 태어났습니다.</p>
+          <span class="i_label">Sources</span>
+          <div class="i_refs">
+            <span>docs/크리스토퍼_놀란.md · score 0.93</span>
+            <span>docs/인셉션_2010.md · score 0.88</span>
+            <span>docs/웨스트민스터.md · score 0.81</span>
+            <span>docs/영국_영화감독_목록.md · score 0.69</span>
+          </div>
+        </div>
+        <footer class="i_metrics">
+          <div><b class="m_slow">8.7s</b><small>⏱ 응답 시간</small></div>
+          <div><b>2,180</b><small>🎫 토큰 수</small></div>
+          <div><b>4</b><small>📄 참조 문서</small></div>
+        </footer>
+      </section>
+
+    </main>
+
+    <form class="l_askbar">
+      <span class="l_prompt">❯</span>
+      <div class="i_input">영화 인셉션의 감독이 태어난 도시는 어디인가요?<span>▌</span></div>
+      <button class="btn_send" type="button">전송</button>
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

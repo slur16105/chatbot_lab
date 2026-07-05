@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Direction 1 — research-minimal</title>
+<style>
+/* ============================================================
+   Direction 1: research-minimal — 연구 노트 / 논문 감성
+   Palette:
+   - 배경(종이):      #faf9f6
+   - 패널 배경:       #ffffff
+   - 잉크(본문):      #2b2a26
+   - 보조 잉크:       #6f6c63
+   - 헤어라인:        #e4e1d8
+   - 포인트(세피아):  #8a6d3b
+   - 하이라이트 배경: #f4efe4
+   - 최적 답변 강조:  #3d6b4f
+   - 로딩 텍스트:     #9a968a
+   ============================================================ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #eceae4; font-family: -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; color: #2b2a26; }
+
+.p_rationale { width: 1360px; margin: 32px auto 20px; padding: 20px 24px; border-left: 3px solid #8a6d3b; background: #faf9f6; font-size: 14px; color: #4a473f; line-height: 1.7; }
+.p_rationale strong { display: block; margin-bottom: 6px; font-size: 15px; color: #2b2a26; }
+
+/* 브라우저 프레임 */
+.browser { width: 1360px; margin: 0 auto 60px; border: 1px solid #cfccc2; border-radius: 10px; background: #faf9f6; overflow: hidden; box-shadow: 0 12px 40px rgba(60,55,40,.12); }
+.i_chrome { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-bottom: 1px solid #e4e1d8; background: #f1efe9; }
+.i_dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; background: #d6d2c6; }
+.i_url { flex: 1; margin-left: 12px; height: 24px; padding: 0 14px; border-radius: 12px; background: #faf9f6; font-size: 11px; color: #9a968a; line-height: 24px; }
+
+/* 앱 화면 */
+.page_lab { display: flex; flex-direction: column; height: 860px; padding: 0 40px; }
+.l_header { display: flex; align-items: baseline; justify-content: space-between; padding: 30px 4px 22px; border-bottom: 1px solid #e4e1d8; }
+.l_title { font-family: Georgia, "Apple SD Gothic Neo", serif; font-size: 24px; font-weight: 600; letter-spacing: -0.3px; }
+.l_title em { font-style: normal; color: #8a6d3b; }
+.l_note { font-size: 12px; color: #6f6c63; letter-spacing: 0.4px; }
+
+.p_grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; flex: 1; padding: 26px 0 20px; min-height: 0; }
+
+/* 답변 패널 = 논문 노트 카드 */
+.card_answer { display: flex; flex-direction: column; border: 1px solid #e4e1d8; background: #ffffff; }
+.i_head { padding: 16px 18px 12px; border-bottom: 1px solid #efece3; }
+.i_num { font-family: Georgia, serif; font-size: 11px; color: #8a6d3b; letter-spacing: 1.5px; text-transform: uppercase; }
+.i_name { margin-top: 4px; font-family: Georgia, "Apple SD Gothic Neo", serif; font-size: 17px; font-weight: 600; }
+.i_body { flex: 1; padding: 16px 18px; font-size: 13.5px; line-height: 1.85; color: #2b2a26; overflow: hidden; }
+.i_body p + p { margin-top: 10px; }
+.i_caveat { margin-top: 12px; font-size: 11.5px; color: #9a968a; font-style: italic; }
+
+.i_sub { margin-bottom: 12px; padding: 10px 12px; background: #f4efe4; font-size: 12px; line-height: 1.7; color: #4a473f; }
+.i_sub b { display: block; margin-bottom: 4px; font-size: 11px; color: #8a6d3b; letter-spacing: 0.6px; }
+
+.i_refs { margin-top: 14px; padding-top: 10px; border-top: 1px dashed #e4e1d8; }
+.i_refs b { display: block; margin-bottom: 5px; font-size: 11px; color: #6f6c63; letter-spacing: 0.6px; }
+.i_refs span { display: block; font-size: 12px; color: #8a6d3b; line-height: 1.7; }
+
+.badge_loop { display: inline-block; margin-bottom: 10px; padding: 3px 10px; border: 1px solid #3d6b4f; border-radius: 2px; font-size: 11px; color: #3d6b4f; letter-spacing: 0.4px; }
+.card_answer[data-state="best"] { border-color: #3d6b4f; }
+.card_answer[data-state="best"] .i_num { color: #3d6b4f; }
+
+/* 로딩 상태 (LangGraph 패널) */
+.i_loading { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; gap: 14px; color: #9a968a; }
+.i_spinner { width: 26px; height: 26px; border: 2px solid #e4e1d8; border-top-color: #8a6d3b; border-radius: 50%; }
+.i_loading p { font-size: 13px; letter-spacing: 0.4px; }
+.i_loading small { font-size: 11px; color: #c0bcb0; }
+
+.i_metrics { display: flex; gap: 14px; padding: 10px 18px 14px; border-top: 1px solid #efece3; font-size: 11.5px; color: #6f6c63; }
+
+/* 공용 질문 입력 바 */
+.l_askbar { display: flex; gap: 12px; align-items: center; margin: 0 0 30px; padding: 10px 10px 10px 22px; border: 1px solid #d6d2c6; border-radius: 3px; background: #ffffff; }
+.l_askbar label { font-size: 12px; color: #8a6d3b; letter-spacing: 0.8px; white-space: nowrap; }
+.i_input { flex: 1; font-size: 15px; color: #2b2a26; font-family: Georgia, "Apple SD Gothic Neo", serif; }
+.i_input span { color: #9a968a; }
+.btn_send { display: inline-flex; align-items: center; height: 40px; padding: 0 26px; border: 1px solid #2b2a26; background: #2b2a26; font-size: 13.5px; color: #faf9f6; letter-spacing: 2px; }
+</style>
+</head>
+<body>
+
+<div class="p_rationale">
+  <strong>Direction 1 — research-minimal (연구 노트)</strong>
+  실험 결과를 논문 각주처럼 차분하게 읽는 경험을 지향합니다. 따뜻한 종이색 배경과 세리프 제목, 가는 헤어라인으로 "4개의 연구 기록을 나란히 놓고 비교하는 노트" 감성을 만들었습니다. 색은 세피아 포인트 하나만 남겨, 답변 텍스트 자체가 주인공이 되도록 밀도를 낮췄습니다. (상태 변형: 4번 LangGraph 패널 = 로딩 중)
+</div>
+
+<div class="browser">
+  <div class="i_chrome">
+    <span class="i_dot"></span><span class="i_dot"></span><span class="i_dot"></span>
+    <span class="i_url">localhost:3000 — chatbot_lab</span>
+  </div>
+
+  <div class="page_lab">
+    <header class="l_header">
+      <h1 class="l_title">chatbot_lab — <em>RAG 비교 실험실</em></h1>
+      <span class="l_note">실험 #12 · HotpotQA-ko · Llama 3.1 8B · bge-m3</span>
+    </header>
+
+    <main class="p_grid">
+
+      <!-- 1. Plain -->
+      <section class="card_answer">
+        <div class="i_head"><div class="i_num">Fig. 1</div><div class="i_name">1. Plain</div></div>
+        <div class="i_body">
+          <p>인셉션의 감독은 크리스토퍼 놀란입니다. 제 기억으로는 미국 시카고에서 태어난 것으로 알고 있습니다.</p>
+          <p class="i_caveat">※ 문서 근거 없음 — 모델 기억에만 의존한 답변</p>
+        </div>
+        <footer class="i_metrics"><span>⏱ 2.1초</span><span>🎫 312 토큰</span></footer>
+      </section>
+
+      <!-- 2. Basic RAG -->
+      <section class="card_answer">
+        <div class="i_head"><div class="i_num">Fig. 2</div><div class="i_name">2. Basic RAG</div></div>
+        <div class="i_body">
+          <p>인셉션의 감독은 크리스토퍼 놀란이며, 검색된 문서에 따르면 영국 런던에서 태어났습니다.</p>
+          <div class="i_refs">
+            <b>참조 문서 (2건)</b>
+            <span>[1] 크리스토퍼 놀란 — 인물 정보</span>
+            <span>[2] 인셉션 (2010) — 영화 개요</span>
+          </div>
+        </div>
+        <footer class="i_metrics"><span>⏱ 3.4초</span><span>🎫 845 토큰</span><span>📄 2건</span></footer>
+      </section>
+
+      <!-- 3. LangChain RAG -->
+      <section class="card_answer">
+        <div class="i_head"><div class="i_num">Fig. 3</div><div class="i_name">3. LangChain RAG</div></div>
+        <div class="i_body">
+          <div class="i_sub">
+            <b>하위 질문 분해</b>
+            ① 인셉션의 감독은 누구인가? → 크리스토퍼 놀란<br>
+            ② 놀란은 어느 도시에서 태어났는가? → 런던
+          </div>
+          <p>단계적 검색 결과, 크리스토퍼 놀란은 영국 런던에서 태어났습니다.</p>
+          <div class="i_refs">
+            <b>참조 문서 (3건)</b>
+            <span>[1] 크리스토퍼 놀란 — 인물 정보</span>
+            <span>[2] 인셉션 (2010) — 영화 개요</span>
+            <span>[3] 놀란 형제 — 배경</span>
+          </div>
+        </div>
+        <footer class="i_metrics"><span>⏱ 5.2초</span><span>🎫 1,420 토큰</span><span>📄 3건</span></footer>
+      </section>
+
+      <!-- 4. LangGraph RAG — 로딩 상태 -->
+      <section class="card_answer" data-state="best">
+        <div class="i_head"><div class="i_num">Fig. 4 ★</div><div class="i_name">4. LangGraph RAG</div></div>
+        <div class="i_loading">
+          <div class="i_spinner"></div>
+          <p>답변 생성 중…</p>
+          <small>검색 → 판단 → 재검색 루프 실행 중 (2회차)</small>
+        </div>
+        <footer class="i_metrics"><span>⏱ 진행 중</span><span>🎫 —</span><span>📄 —</span></footer>
+      </section>
+
+    </main>
+
+    <form class="l_askbar">
+      <label>질문</label>
+      <div class="i_input">영화 인셉션의 감독이 태어난 도시는 어디인가요?<span>│</span></div>
+      <button class="btn_send" type="button">전송</button>
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

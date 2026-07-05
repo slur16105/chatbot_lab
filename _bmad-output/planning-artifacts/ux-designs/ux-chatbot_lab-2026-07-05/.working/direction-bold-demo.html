@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Direction 4 — bold-demo</title>
+<style>
+/* ============================================================
+   Direction 4: bold-demo — 발표·시연용 고대비 볼드
+   Palette:
+   - 배경(잉크 블랙): #111111
+   - 화이트:          #ffffff
+   - 오프화이트 패널: #f5f3ef
+   - 일렉트릭 옐로:   #ffe500
+   - 승자 그린:       #00c853
+   - 에러 레드:       #ff3b30
+   - 본문 텍스트:     #111111
+   - 보조 텍스트:     #6b6b6b
+   - 두꺼운 보더:     #111111 (3px)
+   ============================================================ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #2a2a2a; font-family: -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; color: #111111; }
+
+.p_rationale { width: 1380px; margin: 32px auto 20px; padding: 20px 24px; border: 3px solid #111; background: #ffe500; font-size: 14px; color: #111; line-height: 1.7; font-weight: 500; }
+.p_rationale strong { display: block; margin-bottom: 6px; font-size: 16px; font-weight: 900; }
+
+/* 브라우저 프레임 */
+.browser { width: 1380px; margin: 0 auto 60px; border: 3px solid #111; background: #111111; overflow: hidden; box-shadow: 12px 12px 0 #000; }
+.i_chrome { display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; border-bottom: 3px solid #111; background: #ffffff; }
+.i_dot { display: inline-block; width: 12px; height: 12px; border: 2px solid #111; border-radius: 50%; background: #fff; }
+.i_url { flex: 1; margin-left: 12px; height: 26px; padding: 0 14px; border: 2px solid #111; font-size: 11px; font-weight: 700; color: #111; line-height: 22px; }
+
+/* 앱 화면 */
+.page_lab { display: flex; flex-direction: column; height: 890px; padding: 0 24px; background: #111111; }
+.l_header { display: flex; align-items: center; justify-content: space-between; padding: 24px 4px 18px; }
+.l_title { font-size: 30px; font-weight: 900; color: #ffffff; letter-spacing: -1px; }
+.l_title em { font-style: normal; padding: 2px 12px; background: #ffe500; color: #111; }
+.l_round { font-size: 13px; font-weight: 800; color: #ffe500; letter-spacing: 3px; text-transform: uppercase; }
+
+.p_grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; flex: 1; padding: 4px 0 18px; min-height: 0; }
+
+/* 답변 패널 = 대결 카드 */
+.card_answer { display: flex; flex-direction: column; border: 3px solid #111; background: #f5f3ef; overflow: hidden; }
+.i_head { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-bottom: 3px solid #111; background: #ffffff; }
+.i_rank { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; border: 3px solid #111; background: #ffe500; font-size: 22px; font-weight: 900; }
+.i_name { font-size: 15px; font-weight: 900; letter-spacing: -0.3px; text-transform: uppercase; }
+.i_verdict { display: block; margin-top: 2px; font-size: 10px; font-weight: 700; color: #6b6b6b; letter-spacing: 1px; }
+
+.card_answer[data-state="best"] { background: #ffffff; box-shadow: inset 0 0 0 3px #00c853; }
+.card_answer[data-state="best"] .i_rank { background: #00c853; color: #fff; }
+.card_answer[data-state="best"] .i_verdict { color: #00a344; }
+
+.i_body { flex: 1; padding: 14px; font-size: 13.5px; font-weight: 500; line-height: 1.7; overflow: hidden; }
+.i_answer { font-size: 15px; font-weight: 800; line-height: 1.6; }
+.i_answer mark { background: #ffe500; padding: 0 4px; }
+.i_note { margin-top: 10px; font-size: 11.5px; font-weight: 600; color: #6b6b6b; }
+
+.i_sub { margin-bottom: 12px; border: 2px solid #111; background: #fff; }
+.i_sub b { display: block; padding: 5px 10px; border-bottom: 2px solid #111; background: #111; font-size: 10px; font-weight: 800; color: #ffe500; letter-spacing: 1.5px; }
+.i_sub p { padding: 7px 10px; font-size: 11.5px; font-weight: 600; border-bottom: 1px solid #ddd; }
+.i_sub p:last-child { border-bottom: 0; }
+
+.badge_loop { display: inline-block; margin-bottom: 10px; padding: 5px 12px; border: 2px solid #111; background: #00c853; font-size: 12px; font-weight: 900; color: #ffffff; letter-spacing: 0.5px; }
+
+.i_refs { margin-top: 12px; }
+.i_refs b { display: block; margin-bottom: 5px; font-size: 10px; font-weight: 800; letter-spacing: 1.5px; color: #111; }
+.i_refs span { display: inline-block; margin: 0 4px 4px 0; padding: 3px 9px; border: 2px solid #111; background: #fff; font-size: 11px; font-weight: 700; }
+
+/* 에러 상태 (Plain 패널) */
+.i_error { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; gap: 12px; background: #ff3b30; }
+.i_error strong { font-size: 20px; font-weight: 900; color: #ffffff; letter-spacing: -0.5px; }
+.i_error small { font-size: 11px; font-weight: 700; color: #ffd7d4; letter-spacing: 1px; }
+.btn_retry { display: inline-flex; height: 36px; align-items: center; padding: 0 20px; border: 3px solid #111; background: #ffffff; font-size: 13px; font-weight: 900; color: #111; }
+
+/* 지표 푸터 — 캡처용 큰 숫자 */
+.i_metrics { display: grid; grid-template-columns: 1fr 1fr 1fr; border-top: 3px solid #111; background: #ffffff; }
+.i_metrics div { padding: 8px 4px 10px; text-align: center; border-right: 3px solid #111; }
+.i_metrics div:last-child { border-right: 0; }
+.i_metrics b { display: block; font-size: 20px; font-weight: 900; letter-spacing: -0.5px; }
+.i_metrics small { font-size: 9px; font-weight: 700; color: #6b6b6b; letter-spacing: 1px; }
+.i_metrics b.m_win { color: #00a344; }
+.i_metrics b.m_dead { color: #ff3b30; }
+
+/* 공용 질문 입력 바 */
+.l_askbar { display: flex; gap: 0; align-items: stretch; margin-bottom: 24px; border: 3px solid #ffe500; background: #ffffff; }
+.l_q { display: flex; align-items: center; padding: 0 18px; background: #ffe500; font-size: 15px; font-weight: 900; }
+.i_input { flex: 1; display: flex; align-items: center; padding: 0 18px; font-size: 17px; font-weight: 700; color: #111; }
+.i_input span { color: #b8a500; }
+.btn_send { display: inline-flex; align-items: center; padding: 0 40px; border: 0; border-left: 3px solid #111; background: #ffe500; font-size: 17px; font-weight: 900; color: #111; letter-spacing: 4px; }
+</style>
+</head>
+<body>
+
+<div class="p_rationale">
+  <strong>Direction 4 — bold-demo (발표·시연용 고대비 볼드)</strong>
+  세미나 스크린과 발표 캡처에서 뒷자리까지 읽히는 것을 최우선으로 한 대결(versus) 구도입니다. 블랙 배경 위 두꺼운 3px 보더, 일렉트릭 옐로 포인트, 초대형 지표 숫자로 "4단계의 차이"가 한 장의 이미지로 각인되게 했습니다. 승자 패널은 그린 프레임으로 즉시 식별됩니다. (상태 변형: 1번 Plain 패널 = 에러)
+</div>
+
+<div class="browser">
+  <div class="i_chrome">
+    <span class="i_dot"></span><span class="i_dot"></span><span class="i_dot"></span>
+    <span class="i_url">localhost:3000 — CHATBOT_LAB</span>
+  </div>
+
+  <div class="page_lab">
+    <header class="l_header">
+      <h1 class="l_title">chatbot_lab — <em>RAG 비교 실험실</em></h1>
+      <span class="l_round">ROUND 12 · 멀티홉 질문</span>
+    </header>
+
+    <main class="p_grid">
+
+      <!-- 1. Plain — 에러 상태 -->
+      <section class="card_answer">
+        <div class="i_head"><span class="i_rank">1</span><div><div class="i_name">Plain</div><span class="i_verdict">문서 없음 · 기억만</span></div></div>
+        <div class="i_error">
+          <strong>응답 실패</strong>
+          <small>OLLAMA CONNECTION REFUSED</small>
+          <button class="btn_retry" type="button">다시 시도</button>
+        </div>
+        <footer class="i_metrics">
+          <div><b class="m_dead">—</b><small>⏱ 응답 시간</small></div>
+          <div><b class="m_dead">—</b><small>🎫 토큰</small></div>
+          <div><b class="m_dead">—</b><small>📄 문서</small></div>
+        </footer>
+      </section>
+
+      <!-- 2. Basic RAG -->
+      <section class="card_answer">
+        <div class="i_head"><span class="i_rank">2</span><div><div class="i_name">Basic RAG</div><span class="i_verdict">검색 1회 · 컨텍스트 삽입</span></div></div>
+        <div class="i_body">
+          <p class="i_answer">놀란 감독은 <mark>영국 런던</mark>에서 태어났습니다.</p>
+          <p class="i_note">벡터 검색 1회로 찾은 답 — 세부 근거는 얕음</p>
+          <div class="i_refs">
+            <b>참조 문서 2건</b>
+            <span>크리스토퍼 놀란</span><span>인셉션 (2010)</span>
+          </div>
+        </div>
+        <footer class="i_metrics">
+          <div><b>3.4초</b><small>⏱ 응답 시간</small></div>
+          <div><b>845</b><small>🎫 토큰</small></div>
+          <div><b>2</b><small>📄 문서</small></div>
+        </footer>
+      </section>
+
+      <!-- 3. LangChain RAG -->
+      <section class="card_answer">
+        <div class="i_head"><span class="i_rank">3</span><div><div class="i_name">LangChain RAG</div><span class="i_verdict">하위 질문 분해</span></div></div>
+        <div class="i_body">
+          <div class="i_sub">
+            <b>하위 질문 분해</b>
+            <p>Q1. 인셉션 감독은? → 크리스토퍼 놀란</p>
+            <p>Q2. 놀란의 출생 도시는? → 런던</p>
+          </div>
+          <p class="i_answer">크리스토퍼 놀란은 <mark>런던</mark> 출생입니다.</p>
+          <div class="i_refs">
+            <b>참조 문서 3건</b>
+            <span>크리스토퍼 놀란</span><span>인셉션 (2010)</span><span>놀란 형제</span>
+          </div>
+        </div>
+        <footer class="i_metrics">
+          <div><b>5.2초</b><small>⏱ 응답 시간</small></div>
+          <div><b>1,420</b><small>🎫 토큰</small></div>
+          <div><b>3</b><small>📄 문서</small></div>
+        </footer>
+      </section>
+
+      <!-- 4. LangGraph RAG — 승자 -->
+      <section class="card_answer" data-state="best">
+        <div class="i_head"><span class="i_rank">4</span><div><div class="i_name">LangGraph RAG</div><span class="i_verdict">★ WINNER · 검색-판단-재검색 루프</span></div></div>
+        <div class="i_body">
+          <span class="badge_loop">🔄 재검색 2회</span>
+          <p class="i_answer">인셉션(2010) 감독 크리스토퍼 놀란은 <mark>영국 런던 웨스트민스터</mark>(1970년) 출생입니다.</p>
+          <div class="i_refs">
+            <b>참조 문서 4건</b>
+            <span>크리스토퍼 놀란</span><span>인셉션 (2010)</span><span>웨스트민스터</span><span>영국 영화감독</span>
+          </div>
+        </div>
+        <footer class="i_metrics">
+          <div><b class="m_win">8.7초</b><small>⏱ 응답 시간</small></div>
+          <div><b class="m_win">2,180</b><small>🎫 토큰</small></div>
+          <div><b class="m_win">4</b><small>📄 문서</small></div>
+        </footer>
+      </section>
+
+    </main>
+
+    <form class="l_askbar">
+      <span class="l_q">Q.</span>
+      <div class="i_input">영화 인셉션의 감독이 태어난 도시는 어디인가요?<span>█</span></div>
+      <button class="btn_send" type="button">전송</button>
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

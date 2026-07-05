@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>Direction 3 — friendly-chat</title>
+<style>
+/* ============================================================
+   Direction 3: friendly-chat — 친근한 채팅앱 감성
+   Palette:
+   - 배경(크림):      #fdf8f3
+   - 패널 배경:       #ffffff
+   - 코랄(메인):      #ff7a59
+   - 코랄 연함:       #ffe9e2
+   - 틸(보조):        #2bb3a3
+   - 틸 연함:         #dff5f2
+   - 라벤더(체인):    #8b7ff5
+   - 라벤더 연함:     #eceafd
+   - 옐로(플레인):    #ffc94d
+   - 옐로 연함:       #fff3d6
+   - 본문 텍스트:     #3d3a36
+   - 보조 텍스트:     #9b948c
+   - 말풍선(봇):      #f4f0ea
+   ============================================================ */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #f2ebe2; font-family: -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; color: #3d3a36; }
+
+.p_rationale { width: 1360px; margin: 32px auto 20px; padding: 20px 24px; border-radius: 18px; background: #fdf8f3; font-size: 14px; color: #6d675f; line-height: 1.7; box-shadow: 0 4px 14px rgba(120,90,60,.08); }
+.p_rationale strong { display: block; margin-bottom: 6px; color: #ff7a59; font-size: 15px; }
+
+/* 브라우저 프레임 */
+.browser { width: 1360px; margin: 0 auto 60px; border-radius: 22px; background: #fdf8f3; overflow: hidden; box-shadow: 0 20px 50px rgba(120,90,60,.18); }
+.i_chrome { display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 18px; background: #f7f0e7; }
+.i_dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
+.i_dot.m_r { background: #ffb3a0; } .i_dot.m_y { background: #ffdf9e; } .i_dot.m_g { background: #b5e6d8; }
+.i_url { flex: 1; margin-left: 12px; height: 26px; padding: 0 16px; border-radius: 14px; background: #fdf8f3; font-size: 11px; color: #b8b0a5; line-height: 26px; }
+
+/* 앱 화면 */
+.page_lab { display: flex; flex-direction: column; height: 870px; padding: 0 28px; }
+.l_header { display: flex; align-items: center; justify-content: space-between; padding: 22px 6px 16px; }
+.l_title { display: flex; align-items: center; gap: 12px; font-size: 21px; font-weight: 800; letter-spacing: -0.3px; }
+.l_logo { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 14px; background: #ff7a59; font-size: 20px; }
+.l_sub { font-size: 12.5px; color: #9b948c; }
+
+.p_grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; flex: 1; padding: 6px 0 16px; min-height: 0; }
+
+/* 답변 패널 = 챗봇 친구 카드 */
+.card_answer { display: flex; flex-direction: column; border-radius: 20px; background: #ffffff; overflow: hidden; box-shadow: 0 6px 18px rgba(120,90,60,.09); }
+.i_head { display: flex; align-items: center; gap: 10px; padding: 14px 16px; }
+.i_avatar { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border-radius: 50%; font-size: 18px; }
+.i_name { font-size: 14px; font-weight: 700; }
+.i_tag { display: block; font-size: 10.5px; color: #9b948c; margin-top: 1px; }
+.card_answer.m_plain .i_avatar { background: #fff3d6; }
+.card_answer.m_basic .i_avatar { background: #ffe9e2; }
+.card_answer.m_chain .i_avatar { background: #eceafd; }
+.card_answer.m_graph .i_avatar { background: #dff5f2; }
+
+.i_body { flex: 1; padding: 0 14px 12px; overflow: hidden; }
+
+/* 말풍선 */
+.i_bubble { position: relative; margin-bottom: 10px; padding: 12px 14px; border-radius: 4px 18px 18px 18px; background: #f4f0ea; font-size: 13px; line-height: 1.75; }
+.i_bubble.m_hint { background: #fff3d6; font-size: 11.5px; color: #8a7a4d; }
+.i_bubble.m_sub { background: #eceafd; font-size: 12px; color: #57509b; }
+.i_bubble.m_sub b { display: block; margin-bottom: 4px; font-size: 11px; }
+.i_bubble.m_best { background: #dff5f2; }
+
+.badge_loop { display: inline-flex; align-items: center; gap: 4px; margin-bottom: 8px; padding: 5px 12px; border-radius: 999px; background: #2bb3a3; font-size: 11px; font-weight: 700; color: #ffffff; }
+
+.i_refs { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.i_refs b { width: 100%; font-size: 11px; color: #9b948c; font-weight: 600; }
+.i_refs span { display: inline-flex; padding: 4px 11px; border-radius: 999px; background: #ffe9e2; font-size: 11px; color: #d05537; }
+.card_answer.m_graph .i_refs span { background: #dff5f2; color: #1d8a7c; }
+.card_answer.m_chain .i_refs span { background: #eceafd; color: #6a60d8; }
+
+/* 로딩 상태 (LangChain 패널) */
+.i_loading { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1; gap: 12px; padding: 20px 0 40px; }
+.i_typing { display: flex; gap: 6px; padding: 14px 18px; border-radius: 4px 18px 18px 18px; background: #f4f0ea; }
+.i_typing i { width: 9px; height: 9px; border-radius: 50%; background: #c9c1b6; }
+.i_typing i:nth-child(2) { background: #b0a698; }
+.i_loading p { font-size: 12.5px; color: #9b948c; }
+.i_loading small { font-size: 11px; color: #c9c1b6; }
+
+.i_metrics { display: flex; gap: 8px; padding: 10px 14px 14px; }
+.i_metrics span { display: inline-flex; align-items: center; padding: 5px 10px; border-radius: 999px; background: #f7f0e7; font-size: 11px; color: #6d675f; }
+
+/* 공용 질문 입력 바 */
+.l_askbar { display: flex; gap: 10px; align-items: center; margin-bottom: 22px; padding: 8px 8px 8px 20px; border-radius: 999px; background: #ffffff; box-shadow: 0 8px 24px rgba(120,90,60,.14); }
+.l_emoji { font-size: 18px; }
+.i_input { flex: 1; font-size: 15px; color: #3d3a36; }
+.i_input span { color: #ff7a59; }
+.btn_send { display: inline-flex; align-items: center; gap: 6px; height: 46px; padding: 0 26px; border: 0; border-radius: 999px; background: #ff7a59; font-size: 14px; font-weight: 700; color: #ffffff; }
+</style>
+</head>
+<body>
+
+<div class="p_rationale">
+  <strong>Direction 3 — friendly-chat (친근한 채팅앱)</strong>
+  "4명의 챗봇 친구에게 같은 질문을 던진다"는 은유로, 각 파이프라인에 아바타와 성격을 부여했습니다. 크림 배경, 큰 라운드 말풍선, 코랄·틸 포인트 컬러로 실험 도구의 딱딱함을 걷어내 비개발자도 부담 없이 결과 차이를 체감하게 합니다. 참조 문서는 알약(pill) 태그로, 지표는 말랑한 칩으로 표현했습니다. (상태 변형: 3번 LangChain 패널 = 로딩 중)
+</div>
+
+<div class="browser">
+  <div class="i_chrome">
+    <span class="i_dot m_r"></span><span class="i_dot m_y"></span><span class="i_dot m_g"></span>
+    <span class="i_url">localhost:3000 — chatbot_lab</span>
+  </div>
+
+  <div class="page_lab">
+    <header class="l_header">
+      <h1 class="l_title"><span class="l_logo">🧪</span>chatbot_lab — RAG 비교 실험실</h1>
+      <span class="l_sub">같은 질문, 네 가지 대답 · 오늘의 실험 12번째</span>
+    </header>
+
+    <main class="p_grid">
+
+      <!-- 1. Plain -->
+      <section class="card_answer m_plain">
+        <div class="i_head"><span class="i_avatar">💬</span><div><div class="i_name">1. Plain</div><span class="i_tag">기억력만 믿는 친구</span></div></div>
+        <div class="i_body">
+          <div class="i_bubble">인셉션 감독은 크리스토퍼 놀란이에요! 아마 미국 시카고에서 태어났을 거예요.</div>
+          <div class="i_bubble m_hint">🤔 문서를 찾아보지 않고 기억으로만 대답했어요</div>
+        </div>
+        <footer class="i_metrics"><span>⏱ 2.1초</span><span>🎫 312</span></footer>
+      </section>
+
+      <!-- 2. Basic RAG -->
+      <section class="card_answer m_basic">
+        <div class="i_head"><span class="i_avatar">📚</span><div><div class="i_name">2. Basic RAG</div><span class="i_tag">책 한 번 찾아보는 친구</span></div></div>
+        <div class="i_body">
+          <div class="i_bubble">문서를 찾아봤어요! 크리스토퍼 놀란 감독은 영국 런던에서 태어났대요.</div>
+          <div class="i_refs">
+            <b>📄 참조 문서 2건</b>
+            <span>크리스토퍼 놀란</span><span>인셉션 (2010)</span>
+          </div>
+        </div>
+        <footer class="i_metrics"><span>⏱ 3.4초</span><span>🎫 845</span><span>📄 2건</span></footer>
+      </section>
+
+      <!-- 3. LangChain RAG — 로딩 상태 -->
+      <section class="card_answer m_chain">
+        <div class="i_head"><span class="i_avatar">🔗</span><div><div class="i_name">3. LangChain RAG</div><span class="i_tag">질문을 쪼개서 푸는 친구</span></div></div>
+        <div class="i_loading">
+          <div class="i_typing"><i></i><i></i><i></i></div>
+          <p>답변 생성 중…</p>
+          <small>하위 질문 2개로 나눠서 찾아보는 중이에요</small>
+        </div>
+        <footer class="i_metrics"><span>⏱ 생각 중</span><span>🎫 —</span><span>📄 —</span></footer>
+      </section>
+
+      <!-- 4. LangGraph RAG -->
+      <section class="card_answer m_graph">
+        <div class="i_head"><span class="i_avatar">🧭</span><div><div class="i_name">4. LangGraph RAG ⭐</div><span class="i_tag">확신할 때까지 다시 찾는 친구</span></div></div>
+        <div class="i_body">
+          <span class="badge_loop">🔄 재검색 2회</span>
+          <div class="i_bubble m_best">확실하게 확인했어요! 인셉션(2010)의 감독 크리스토퍼 놀란은 1970년 영국 런던 웨스트민스터에서 태어났어요.</div>
+          <div class="i_refs">
+            <b>📄 참조 문서 4건</b>
+            <span>크리스토퍼 놀란</span><span>인셉션 (2010)</span><span>웨스트민스터</span><span>영국 영화감독</span>
+          </div>
+        </div>
+        <footer class="i_metrics"><span>⏱ 8.7초</span><span>🎫 2,180</span><span>📄 4건</span></footer>
+      </section>
+
+    </main>
+
+    <form class="l_askbar">
+      <span class="l_emoji">✨</span>
+      <div class="i_input">영화 인셉션의 감독이 태어난 도시는 어디인가요?<span>|</span></div>
+      <button class="btn_send" type="button">전송 ➤</button>
+    </form>
+  </div>
+</div>
+
+</body>
+</html>
