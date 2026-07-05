@@ -1,0 +1,44 @@
+# ── 비밀 정보 (절대 커밋 금지) ──────────────────────
+# API 키, 비밀번호 등이 들어가는 환경설정 파일
+.env
+.env.*
+!.env.example
+
+# ── Python ──────────────────────────────────────
+# 파이썬이 실행 중 자동 생성하는 캐시 파일들
+__pycache__/
+*.py[cod]
+# 가상환경 폴더 (라이브러리 설치 공간 — 용량이 커서 커밋하지 않음)
+.venv/
+venv/
+# 테스트/도구 캐시
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# ── Node.js (비교 UI) ────────────────────────────
+# 설치된 패키지 폴더 (package.json만 있으면 언제든 재설치 가능)
+node_modules/
+# Next.js 빌드 결과물
+.next/
+out/
+
+# ── 데이터 / 벡터 저장소 ──────────────────────────
+# 임베딩 인덱스 등 대용량 생성 파일 (스크립트로 재생성 가능)
+*.faiss
+*.index
+chroma/
+chroma_db/
+# 대용량 원본 데이터셋 (다운로드 스크립트로 재확보 가능)
+shared/data/raw/
+
+# ── BMad 개인 설정 (팀 공유 아닌 나만의 설정) ────────
+_bmad/config.user.toml
+_bmad/custom/config.user.toml
+
+# ── 운영체제 / 에디터 잡동사니 ─────────────────────
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
