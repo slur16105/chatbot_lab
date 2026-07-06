@@ -33,3 +33,8 @@
 ## Deferred from: code review of 2-3 (2026-07-06)
 
 - ChatOllama(3단계)와 ollama.Client(1·2단계)의 내부 기본값 차이(keep_alive, 스트리밍 집계 등) — 타임아웃·모델 파라미터는 정렬했으나 클라이언트 계층이 다름. Epic 3 평가에서 단계 간 지표(특히 latency)에 설명 불가한 차이가 보이면 이 지점 재점검.
+
+## Deferred from: code review of 2-4 (2026-07-06)
+
+- 판단 프롬프트의 컨텍스트 누적 성장 — 최대 16문서(4라운드×TOP_K 4), 장문 문서 편중 시 NUM_CTX 8192 초과 가능(문서 최대 4,193자 실측). 판단 로그에 문서 수·문자 수를 남기게 함 — Epic 3 평가 중 절단 의심 시 NUM_CTX 상향 또는 판단 컨텍스트 상한 도입.
+- langgraph 스모크의 iterations≥1 게이트가 LLM 판단에 의존(플레이키 가능) — temp 0 + gold 누락 실측 브리지 케이스로 위험 낮음. Ollama/모델 버전 교체 시 재평가.

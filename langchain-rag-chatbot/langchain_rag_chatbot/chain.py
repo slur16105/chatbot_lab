@@ -8,24 +8,14 @@ LangChain이 처음 등장하는 지점. 단, 새로 담당하는 것은 오케�
 
 import re
 from dataclasses import dataclass
-from functools import lru_cache
 
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.prompts import ChatPromptTemplate
-from langchain_ollama import ChatOllama
 
-from shared.config.experiment import (
-    LLM_MODEL,
-    MAX_SUB_QUESTIONS,
-    MAX_TOKENS,
-    NUM_CTX,
-    TEMPERATURE,
-    TIMEOUT_S,
-    TOP_K,
-)
-from shared.config.settings import get_settings
+from shared.config.experiment import MAX_SUB_QUESTIONS, TOP_K
 from shared.context import build_rag_prompt
 from shared.db.retriever import retrieve
+from shared.llm import extract_usage, get_chat_ollama
 from shared.prompts import DECOMPOSE_PROMPT, SYSTEM_PROMPT_BASE
 from shared.schema.envelope import Reference
 
@@ -40,20 +30,6 @@ class ChainResult:
     references: list[Reference]
     tokens_prompt: int
     tokens_completion: int
-
-
-@lru_cache
-def _llm() -> ChatOllama:
-    # 실험 파라미터는 experiment.py 값만 (AD-6). base_url은 settings 경유 (AD-7).
-    # ChatOllama는 timeout 파라미터가 없어 client_kwargs로 전달 — 1·2단계와 동일한 TIMEOUT_S (리뷰 반영)
-    return ChatOllama(
-        model=LLM_MODEL,
-        temperature=TEMPERATURE,
-        num_predict=MAX_TOKENS,
-        num_ctx=NUM_CTX,
-        base_url=get_settings().ollama_host,
-        client_kwargs={"timeout": TIMEOUT_S},
-    )
 
 
 def _parse_sub_questions(text: str, original: str) -> list[str]:
@@ -74,14 +50,8 @@ def _parse_sub_questions(text: str, original: str) -> list[str]:
     return lines[:MAX_SUB_QUESTIONS] or [original]
 
 
-def _usage(msg) -> tuple[int, int]:
-    """AIMessage.usage_metadata에서 토큰 추출 — 필드 부재·null 방어(.get or 0 교훈)."""
-    u = getattr(msg, "usage_metadata", None) or {}
-    return (u.get("input_tokens") or 0, u.get("output_tokens") or 0)
-
-
 def run_chain(question: str) -> ChainResult:
-    llm = _llm()
+    llm = get_chat_ollama()  # 공용 팩토리 — 4단계와 동일 설정 (AD-1)
     tokens_p = tokens_c = 0
 
     # 1) 분해 — LCEL 파이프 (프롬프트 | LLM), 파서는 토큰 집계를 위해 메시지 단계에서 멈춤
@@ -89,7 +59,7 @@ def run_chain(question: str) -> ChainResult:
         [("system", SYSTEM_PROMPT_BASE), ("user", DECOMPOSE_PROMPT)]
     ) | llm
     msg = decompose.invoke({"question": question})
-    p, c = _usage(msg)
+    p, c = extract_usage(msg)
     tokens_p, tokens_c = tokens_p + p, tokens_c + c
     sub_questions = _parse_sub_questions(StrOutputParser().invoke(msg), question)
     print(f"[분해] {question} → {sub_questions}", flush=True)  # AR-12: stdout 로그
@@ -109,7 +79,7 @@ def run_chain(question: str) -> ChainResult:
     final = llm.invoke(
         [("system", SYSTEM_PROMPT_BASE), ("user", build_rag_prompt(question, references))]
     )
-    p, c = _usage(final)
+    p, c = extract_usage(final)
     tokens_p, tokens_c = tokens_p + p, tokens_c + c
 
     return ChainResult(

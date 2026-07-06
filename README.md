@@ -119,6 +119,16 @@ uv run uvicorn langchain_rag_chatbot.main:app --port 8003
 uv run python langchain-rag-chatbot/smoke_test.py        # 스모크: 분해≥2·gold 포함 검증
 ```
 
+### 4단계 LangGraph RAG 챗봇 (:8004) ★ 핵심 비교 포인트
+
+LangChain과의 차이 — 검색 후 **"이 정보로 답할 수 있나?"를 스스로 판단**하고, 부족하면 찾은 문서의 단서로 **질의를 바꿔 재검색**합니다(최대 3회). 재검색 횟수는 응답의 `iterations`에 기록됩니다.
+
+```bash
+uv run uvicorn langgraph_rag_chatbot.main:app --port 8004
+
+uv run python langgraph-rag-chatbot/smoke_test.py        # 스모크: 재검색≥1 관찰 검증
+```
+
 - 모든 챗봇은 같은 응답 봉투(JSON)로 답합니다: `answer, references, sub_questions, iterations, metrics` — 정의는 `shared/schema/envelope.py` 1곳.
 - 프롬프트는 전부 `shared/prompts/` 한 곳에 정의합니다(앱 로컬 프롬프트 금지).
 - 실험 조건(모델·temperature·프롬프트·top-k 등)은 `shared/config/experiment.py` 1곳에서만 정의합니다(공정성 원칙 NFR-1). 앱 코드에 값을 직접 쓰지 않습니다.

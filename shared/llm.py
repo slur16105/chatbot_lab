@@ -43,6 +43,36 @@ def get_ollama_client() -> ollama.Client:
     return ollama.Client(host=get_settings().ollama_host, timeout=TIMEOUT_S)
 
 
+def extract_usage(msg) -> tuple[int, int]:
+    """LangChain AIMessage에서 (input_tokens, output_tokens) 추출 — 3·4단계 공용.
+
+    usage_metadata 부재·null 방어(.get or 0). 해석 규약이 앱마다 갈라지는 것 방지 (AD-1/AD-4).
+    """
+    u = getattr(msg, "usage_metadata", None) or {}
+    return (u.get("input_tokens") or 0, u.get("output_tokens") or 0)
+
+
+@lru_cache
+def get_chat_ollama():
+    """LangChain용 ChatOllama 공용 팩토리 — 3·4단계가 같은 설정을 쓴다 (AD-1/AD-6).
+
+    실험 파라미터는 experiment.py 값만. ChatOllama는 timeout 파라미터가 없어
+    client_kwargs로 전달 — 1·2단계 ollama.Client와 동일한 TIMEOUT_S 정렬 (2.3 리뷰).
+    """
+    from langchain_ollama import ChatOllama  # 3·4단계에서만 필요 — 지연 임포트
+
+    from shared.config.experiment import NUM_CTX
+
+    return ChatOllama(
+        model=LLM_MODEL,
+        temperature=TEMPERATURE,
+        num_predict=MAX_TOKENS,
+        num_ctx=NUM_CTX,
+        base_url=get_settings().ollama_host,
+        client_kwargs={"timeout": TIMEOUT_S},
+    )
+
+
 def chat(system_prompt: str, user_prompt: str) -> ChatResult:
     """시스템+사용자 프롬프트로 1회 응답 생성. 실험 파라미터는 AD-6 단일 정의 사용."""
     try:

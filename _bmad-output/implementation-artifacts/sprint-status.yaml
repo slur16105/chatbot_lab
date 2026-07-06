@@ -58,7 +58,7 @@ development_status:
   2-1-plain-chatbot: done
   2-2-basic-rag-chatbot: done
   2-3-langchain-rag-chatbot: done
-  2-4-langgraph-rag-chatbot: backlog
+  2-4-langgraph-rag-chatbot: done
   2-5-run-all-fairness-check: backlog
   epic-2-retrospective: optional
   epic-3: backlog
