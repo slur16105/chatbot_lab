@@ -35,6 +35,17 @@ cp .env.example .env           # 그다음 .env 를 열어 값 입력
 uv run python -m shared.config.check_env
 ```
 
+## 데이터 준비
+
+```bash
+uv run python -m shared.data_prep.extract_hotpotqa
+```
+
+- HotpotQA(HuggingFace `hotpotqa/hotpot_qa`, distractor/validation)에서 멀티홉 질문 200개 + 문단 1,996개를 추출합니다.
+- 원본(27.5MB)은 `shared/data/raw/`에 1회 캐시되고(커밋 제외), 산출물 `hotpotqa_en.json` / `docs_en.json`은 커밋됩니다.
+- 고정 시드(42)라 재실행해도 같은 결과가 나옵니다. 한국어 번역은 다음 단계에서 진행합니다.
+- 라이선스: HotpotQA는 **CC BY-SA 4.0** — 이 저장소의 서브셋·번역본도 동일 조건으로 공유됩니다.
+
 ## 폴더 구조
 
 ```
