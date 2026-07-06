@@ -99,6 +99,16 @@ curl -s http://localhost:8001/ask -H 'Content-Type: application/json' \
 uv run python plain-chatbot/smoke_test.py
 ```
 
+### 2단계 Basic RAG 챗봇 (:8002)
+
+Plain과의 차이는 하나 — **답하기 전에 문서 창고에서 관련 문단 4개를 검색해 근거로 사용**합니다. 응답의 `references`에 검색된 문단이 담깁니다.
+
+```bash
+uv run uvicorn basic_rag_chatbot.main:app --port 8002   # 서버 기동 (Ollama·Supabase 필요)
+
+uv run python basic-rag-chatbot/smoke_test.py            # 스모크: gold 문서 포함 검증
+```
+
 - 모든 챗봇은 같은 응답 봉투(JSON)로 답합니다: `answer, references, sub_questions, iterations, metrics` — 정의는 `shared/schema/envelope.py` 1곳.
 - 실험 조건(모델·temperature·프롬프트·top-k 등)은 `shared/config/experiment.py` 1곳에서만 정의합니다(공정성 원칙 NFR-1). 앱 코드에 값을 직접 쓰지 않습니다.
 - 포트 고정: plain 8001 / basic-rag 8002 / langchain-rag 8003 / langgraph-rag 8004 / UI 3000.

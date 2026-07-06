@@ -11,6 +11,7 @@ LLM_MODEL = "llama3.1:8b"
 EMBED_MODEL = "bge-m3"           # 1024차원, cosine (AD-3)
 TEMPERATURE = 0.0                 # 재현성 우선 — 같은 질문에 최대한 같은 답
 MAX_TOKENS = 1024                 # 응답 상한 (ollama options.num_predict)
+NUM_CTX = 8192                    # 컨텍스트 창 명시 — 서버 기본값 의존 금지 (최악 실측 5,100토큰 + 여유)
 
 # ── 시스템 프롬프트 베이스 (4개 앱 공통 — FR-4 한국어 응답을 프롬프트 수준에서 보장)
 SYSTEM_PROMPT_BASE = (

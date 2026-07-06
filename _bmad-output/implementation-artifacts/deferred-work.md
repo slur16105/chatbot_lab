@@ -24,3 +24,8 @@
 - 응답 잘림 미감지 — MAX_TOKENS(num_predict) 도달 시 done_reason="length"인데 봉투·로그에 흔적 없음. RAG 단계(2.2+)에서 컨텍스트가 길어지면 잘림 빈도 상승 — shared/llm.py에서 done_reason 전달·로깅 검토.
 - 동시 요청 시 latency_ms에 Ollama 생성 큐 대기 포함 — 단일 사용자 로컬에선 무해. **Story 3.1 eval 러너는 봇별 순차 호출로 설계**해 이 왜곡을 회피할 것(4봇 병렬은 가능, 같은 봇에 동시 2요청 금지).
 - 초장문 question의 num_ctx 침묵 잘림 — 통제된 200문항 평가에선 위험 낮음. UI 노출 시 max_length 가드 검토.
+
+## Deferred from: code review of 2-2 (2026-07-06)
+
+- 프롬프트 위치 통일 — RAG_USER_PROMPT(shared/context.py)·SYSTEM_PROMPT_BASE(shared/config/experiment.py)가 스파인 AD-6 규정("/shared/prompts/에 단일 정의")과 위치가 다름. LangChain 분해 프롬프트가 추가되는 **Story 2.3에서 /shared/prompts/로 일괄 이동** 권장 — 분산 3곳(experiment·context·prompts) 방지.
+- 검색 문서 내용의 프롬프트 구조 위장(injection) 펜싱 — 고정 코퍼스라 현재 위험 낮음. 모델 출력이 재검색 질의로 되돌아가는 4단계(LangGraph) 착수 전 컨텍스트 구분자 강화 검토.

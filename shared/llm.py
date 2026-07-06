@@ -17,7 +17,7 @@ from functools import lru_cache
 import httpx
 import ollama
 
-from shared.config.experiment import LLM_MODEL, MAX_TOKENS, TEMPERATURE, TIMEOUT_S
+from shared.config.experiment import LLM_MODEL, MAX_TOKENS, NUM_CTX, TEMPERATURE, TIMEOUT_S
 from shared.config.settings import get_settings
 
 
@@ -35,20 +35,25 @@ class ChatResult:
 
 
 @lru_cache
-def _client() -> ollama.Client:
+def get_ollama_client() -> ollama.Client:
+    """Ollama 클라이언트 공용 팩토리 — chat(여기)·embed(retriever)가 같은 인스턴스를 쓴다.
+
+    타임아웃·host 설정이 두 곳으로 갈라지는 드리프트 방지 (AD-1, 2.2 리뷰 반영).
+    """
     return ollama.Client(host=get_settings().ollama_host, timeout=TIMEOUT_S)
 
 
 def chat(system_prompt: str, user_prompt: str) -> ChatResult:
     """시스템+사용자 프롬프트로 1회 응답 생성. 실험 파라미터는 AD-6 단일 정의 사용."""
     try:
-        resp = _client().chat(
+        resp = get_ollama_client().chat(
             model=LLM_MODEL,
             messages=[
                 {"role": "system", "content": system_prompt},
                 {"role": "user", "content": user_prompt},
             ],
-            options={"temperature": TEMPERATURE, "num_predict": MAX_TOKENS},
+            # num_ctx 명시 — 서버 기본값이 작으면 프롬프트가 조용히 잘리므로 (2.2 리뷰 반영)
+            options={"temperature": TEMPERATURE, "num_predict": MAX_TOKENS, "num_ctx": NUM_CTX},
         )
     except (httpx.HTTPError, ConnectionError) as e:
         raise LLMUnavailableError(f"Ollama에 연결할 수 없습니다({get_settings().ollama_host}): {e}") from e
