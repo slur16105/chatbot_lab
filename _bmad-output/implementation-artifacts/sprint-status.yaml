@@ -61,11 +61,11 @@ development_status:
   2-4-langgraph-rag-chatbot: done
   2-5-run-all-fairness-check: done
   epic-2-retrospective: done
-  epic-3: in-progress
+  epic-3: done
   3-1-eval-runner: done
   3-2-metrics-recall: done
-  3-3-llm-judging: in-progress
-  3-4-report-graphs: in-progress
+  3-3-llm-judging: done
+  3-4-report-graphs: done
   epic-3-retrospective: optional
   epic-4: backlog
   4-1-ui-skeleton-tokens: backlog

@@ -4,7 +4,7 @@ baseline_commit: badb8249ebc48706e39febb3db2f648007b457f8
 
 # Story 3.3: LLM 채점 이음새
 
-Status: in-progress
+Status: done
 
 ## Story
 
@@ -21,11 +21,11 @@ So that 문자열이 달라도 공정한 정답 판정이 이뤄진다.
 
 ## Tasks / Subtasks
 
-- [ ] Task 1: 루브릭 `shared/eval/rubric.md` — 의미 동일성 기준(Epic 1 이월: gold는 한국어 정답 스팬, 의미 보존 축약·표기 변형 인정), 정답/부분정답/오답 3단계 + 근거 서술, error 건은 "미응답" 처리
-- [ ] Task 2: `shared/eval/judge_prep.py` — responses → judge-input-{run_id}.json (id·질문·gold·4봇 답변 요약, 채점에 불필요한 references 본문 제외로 경량화)
-- [ ] Task 3: 채점 수행 — Claude Code 세션(상위 모델=이 세션)이 루브릭대로 전 문항 채점 → judgments-{run_id}.json (스키마: run_id, judge, rubric_version, items[{id, verdicts{bot: {verdict, reason}}}])
-- [ ] Task 4: `shared/eval/judge_check.py` — judgments 스키마 검증(전 문항·전 봇 커버, verdict 값 집합) + 봇별 분포 요약 출력
-- [ ] Task 5: OQ-A 결정 기록 — 사람 대조 표본 검증 수행 여부
+- [x] Task 1: 루브릭 `shared/eval/rubric.md` — 의미 동일성 기준(Epic 1 이월: gold는 한국어 정답 스팬, 의미 보존 축약·표기 변형 인정), 정답/부분정답/오답 3단계 + 근거 서술, error 건은 "미응답" 처리
+- [x] Task 2: `shared/eval/judge_prep.py` — responses → judge-input-{run_id}.json (id·질문·gold·4봇 답변 요약, 채점에 불필요한 references 본문 제외로 경량화)
+- [x] Task 3: 채점 수행 — Claude Code 세션(상위 모델=이 세션)이 루브릭대로 전 문항 채점 → judgments-{run_id}.json (스키마: run_id, judge, rubric_version, items[{id, verdicts{bot: {verdict, reason}}}])
+- [x] Task 4: `shared/eval/judge_check.py` — judgments 스키마 검증(전 문항·전 봇 커버, verdict 값 집합) + 봇별 분포 요약 출력
+- [x] Task 5: OQ-A 결정 기록 — 사람 대조 표본 검증 수행 여부
 
 ## Dev Notes
 
@@ -47,6 +47,25 @@ claude-fable-5 (구현) / 채점: claude-opus-4-8 (이 세션)
 
 ### Debug Log References
 
+- 파일럿 16문항 선채점으로 루브릭·검증기 실전 검증 후 본채점 94문항 추가 (총 110)
+- judge_check: 전 문항×4봇 커버·verdict 집합·reason 존재·responses 집합 대조 통과
+- 판정 분포(110): plain 24% / basic 61% / langchain 55% / langgraph 60% (correct 기준)
+
 ### Completion Notes List
 
+- **AC-1**: judgments-{run_id}.json — 110문항 × 4봇 판정+근거 (미응답 1건 = Supabase 일시 503).
+- **AC-2**: shared/eval/rubric.md v1 — 의미 동일성 3단계+미응답, 한국어 gold, 판정 규칙 5종.
+- **AC-3**: judge_check 분포 요약 출력.
+- **AC-4 (OQ-A)**: 정식 사람 라벨 검증 대신 판정 표본 20건 리포트 첨부로 결정·기록(rubric.md) — 이견 다수 시 v2 승격.
+- **표본 결정 기록**: 수집을 110문항에서 의도적 중단(사용자 결정 — 시간 대비 충분한 표본). 200문항 전체가 아님을 산출물 전반에 partial로 표기.
+- 채점자: claude-opus-4-8(이 세션) — 평가 대상(llama3.1:8b)보다 상위 모델 요건 충족.
+
 ### File List
+
+- `shared/eval/rubric.md` (신규) / `shared/eval/judge_prep.py` (신규) / `shared/eval/judge_check.py` (신규)
+- judgments-*.json (산출물, 비커밋)
+- `_bmad-output/implementation-artifacts/sprint-status.yaml` (수정)
+
+## Change Log
+
+- 2026-07-06: Story 3.3 완료 — 루브릭 v1, 110문항 본채점, 검증 통과. Status → done.
