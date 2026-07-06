@@ -12,8 +12,9 @@ import time
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
-from shared.config.experiment import CORS_ORIGINS, SYSTEM_PROMPT_BASE
+from shared.config.experiment import CORS_ORIGINS
 from shared.llm import LLMUnavailableError, chat
+from shared.prompts import SYSTEM_PROMPT_BASE
 from shared.schema.envelope import AskRequest, AskResponse, Metrics
 
 app = FastAPI(title="plain-chatbot", description="1단계: LLM 지식만으로 응답 (기준선)")

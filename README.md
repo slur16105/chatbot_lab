@@ -109,7 +109,18 @@ uv run uvicorn basic_rag_chatbot.main:app --port 8002   # 서버 기동 (Ollama�
 uv run python basic-rag-chatbot/smoke_test.py            # 스모크: gold 문서 포함 검증
 ```
 
+### 3단계 LangChain RAG 챗봇 (:8003)
+
+Basic과의 차이 — **복합 질문을 하위 질문으로 분해해 각각 검색**한 뒤 근거를 합쳐 답합니다(LangChain 체인). 분해 결과는 응답의 `sub_questions`와 서버 로그 양쪽에 남습니다.
+
+```bash
+uv run uvicorn langchain_rag_chatbot.main:app --port 8003
+
+uv run python langchain-rag-chatbot/smoke_test.py        # 스모크: 분해≥2·gold 포함 검증
+```
+
 - 모든 챗봇은 같은 응답 봉투(JSON)로 답합니다: `answer, references, sub_questions, iterations, metrics` — 정의는 `shared/schema/envelope.py` 1곳.
+- 프롬프트는 전부 `shared/prompts/` 한 곳에 정의합니다(앱 로컬 프롬프트 금지).
 - 실험 조건(모델·temperature·프롬프트·top-k 등)은 `shared/config/experiment.py` 1곳에서만 정의합니다(공정성 원칙 NFR-1). 앱 코드에 값을 직접 쓰지 않습니다.
 - 포트 고정: plain 8001 / basic-rag 8002 / langchain-rag 8003 / langgraph-rag 8004 / UI 3000.
 

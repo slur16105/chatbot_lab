@@ -12,8 +12,9 @@ import time
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
-from shared.config.experiment import CORS_ORIGINS, SYSTEM_PROMPT_BASE
+from shared.config.experiment import CORS_ORIGINS
 from shared.context import build_rag_prompt
+from shared.prompts import SYSTEM_PROMPT_BASE
 from shared.db.retriever import RetrieverUnavailableError, retrieve
 from shared.llm import LLMUnavailableError, chat
 from shared.schema.envelope import AskRequest, AskResponse, Metrics

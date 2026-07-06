@@ -4,16 +4,8 @@ RAG 챗봇 3종이 이 함수만 사용한다. 앱 로컬 프롬프트 조립 �
 포맷이 달라지면 단계 비교가 프롬프트 차이에 오염된다(NFR-1).
 """
 
+from shared.prompts import RAG_USER_PROMPT
 from shared.schema.envelope import Reference
-
-# RAG 공통 지시 — SYSTEM_PROMPT_BASE(한국어·모르면 모른다)에 덧붙는 사용자 프롬프트 틀
-RAG_USER_PROMPT = """다음 문서들을 근거로 질문에 답하라. 문서에 없는 내용은 지어내지 말라.
-
-[문서]
-{context}
-
-[질문]
-{question}"""
 
 
 def build_context(references: list[Reference]) -> str:

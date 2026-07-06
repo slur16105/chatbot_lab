@@ -29,3 +29,7 @@
 
 - 프롬프트 위치 통일 — RAG_USER_PROMPT(shared/context.py)·SYSTEM_PROMPT_BASE(shared/config/experiment.py)가 스파인 AD-6 규정("/shared/prompts/에 단일 정의")과 위치가 다름. LangChain 분해 프롬프트가 추가되는 **Story 2.3에서 /shared/prompts/로 일괄 이동** 권장 — 분산 3곳(experiment·context·prompts) 방지.
 - 검색 문서 내용의 프롬프트 구조 위장(injection) 펜싱 — 고정 코퍼스라 현재 위험 낮음. 모델 출력이 재검색 질의로 되돌아가는 4단계(LangGraph) 착수 전 컨텍스트 구분자 강화 검토.
+
+## Deferred from: code review of 2-3 (2026-07-06)
+
+- ChatOllama(3단계)와 ollama.Client(1·2단계)의 내부 기본값 차이(keep_alive, 스트리밍 집계 등) — 타임아웃·모델 파라미터는 정렬했으나 클라이언트 계층이 다름. Epic 3 평가에서 단계 간 지표(특히 latency)에 설명 불가한 차이가 보이면 이 지점 재점검.

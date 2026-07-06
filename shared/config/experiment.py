@@ -13,15 +13,11 @@ TEMPERATURE = 0.0                 # 재현성 우선 — 같은 질문에 최대
 MAX_TOKENS = 1024                 # 응답 상한 (ollama options.num_predict)
 NUM_CTX = 8192                    # 컨텍스트 창 명시 — 서버 기본값 의존 금지 (최악 실측 5,100토큰 + 여유)
 
-# ── 시스템 프롬프트 베이스 (4개 앱 공통 — FR-4 한국어 응답을 프롬프트 수준에서 보장)
-SYSTEM_PROMPT_BASE = (
-    "당신은 정확하고 간결한 한국어 조수다. "
-    "모든 답변은 반드시 한국어로 작성한다. "
-    "질문에 대한 답을 모르면 모른다고 말한다."
-)
+# ── 프롬프트는 여기 없음 — 전부 shared/prompts/ (AD-6, Story 2.3에서 이동)
 
 # ── 검색 (RAG 3종 공통 — Story 2.2부터 사용)
 TOP_K = 4                         # match_documents 상위 k
+MAX_SUB_QUESTIONS = 4             # LangChain 분해 상한 — 검색 라운드 수 좌우 (FR-6)
 MAX_ITERATIONS = 3                # LangGraph 재검색 상한 (FR-7)
 
 # ── 운영 (UI·eval 공용 단일값)
