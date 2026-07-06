@@ -54,12 +54,12 @@ development_status:
   1-3-korean-translation-validation: done
   1-4-supabase-indexing: done
   epic-1-retrospective: done
-  epic-2: in-progress
+  epic-2: done
   2-1-plain-chatbot: done
   2-2-basic-rag-chatbot: done
   2-3-langchain-rag-chatbot: done
   2-4-langgraph-rag-chatbot: done
-  2-5-run-all-fairness-check: backlog
+  2-5-run-all-fairness-check: done
   epic-2-retrospective: optional
   epic-3: backlog
   3-1-eval-runner: backlog

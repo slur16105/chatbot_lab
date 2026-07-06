@@ -84,6 +84,15 @@ uv run python -m shared.indexing.smoke_test
 
 ## 챗봇 실행
 
+### 일괄 기동 (권장)
+
+```bash
+uv run python run_all.py           # 4개 서버 한 번에 기동 — Ctrl-C로 전체 종료
+uv run python run_all.py --smoke   # 기동→같은 질문 4포트 검증→공정성·부분 격리 확인→종료
+```
+
+같은 질문을 4개 포트(8001~8004)에 던지면 단계별 차이가 봉투에 그대로 드러납니다: plain은 `references=[]`, basic은 근거 4건, langchain은 `sub_questions`, langgraph는 `iterations`.
+
 ### 1단계 Plain 챗봇 (:8001)
 
 검색 없이 LLM 지식만으로 답하는 기준선입니다.
