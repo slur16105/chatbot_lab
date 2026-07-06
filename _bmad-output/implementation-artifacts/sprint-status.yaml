@@ -60,7 +60,7 @@ development_status:
   2-3-langchain-rag-chatbot: done
   2-4-langgraph-rag-chatbot: done
   2-5-run-all-fairness-check: done
-  epic-2-retrospective: optional
+  epic-2-retrospective: done
   epic-3: backlog
   3-1-eval-runner: backlog
   3-2-metrics-recall: backlog
@@ -79,7 +79,7 @@ action_items:
   - epic: 1
     action: "Epic 2 각 스토리도 구현 → 코드 리뷰 반영 사이클 유지"
     owner: "Slur+Amelia"
-    status: open
+    status: done
   - epic: 1
     action: "Story 3.3 채점 루브릭에 의미 동일성 기준 명시"
     owner: "Epic 3"
@@ -91,8 +91,28 @@ action_items:
   - epic: 1
     action: "Epic 2 시작 전 준비물(모델·창고) 사전 확인"
     owner: "Slur+Amelia"
-    status: open
+    status: done
   - epic: 1
     action: "2.1에서 공통 기반(봉투 AD-4·공정성 AD-6) 견고히 확립해 3챗봇 재사용"
     owner: "Amelia"
+    status: done
+  - epic: 2
+    action: "외부 클라이언트 생성 시 타임아웃 명시를 구현 체크리스트로"
+    owner: "Amelia"
+    status: open
+  - epic: 2
+    action: "상태 파일 갱신은 읽기 완료 후 쓰기 순서 강제"
+    owner: "Amelia"
+    status: open
+  - epic: 2
+    action: "epics.md Story 3.4 AC를 bridge/comparison 유형 분해로 수정"
+    owner: "착수 전"
+    status: open
+  - epic: 2
+    action: "Story 3.1 러너는 같은 봇 동시 요청 금지(순차 호출)"
+    owner: "Story 3.1"
+    status: open
+  - epic: 2
+    action: "Story 3.3 의미 동일성 루브릭 + 한국어 gold 명시"
+    owner: "Story 3.3"
     status: open
