@@ -1,9 +1,12 @@
 [project]
 name = "basic-rag-chatbot"
 version = "0.1.0"
-description = "chatbot_lab basic-rag-chatbot — 검색→응답 흐름만 담는 얇은 앱 (AD-1)"
+description = "chatbot_lab 2단계: 벡터 검색 1회 → 컨텍스트 삽입 → 응답하는 Basic RAG 앱"
 requires-python = ">=3.13,<3.14"
-dependencies = []
+dependencies = ["chatbot-lab"]
+
+[tool.uv.sources]
+chatbot-lab = { workspace = true }
 
 [build-system]
 requires = ["hatchling"]

@@ -8,7 +8,7 @@
 
 ```bash
 brew install ollama            # 설치 (이미 설치되어 있으면 생략)
-ollama serve &                 # 서버 실행 (앱으로 설치했다면 자동 실행됨)
+brew services start ollama     # 서버 상시 실행 (Ollama 앱을 설치했다면 이 줄 생략 — 앱이 자동 실행)
 ollama pull llama3.1:8b        # 챗봇용 LLM (약 5GB)
 ollama pull bge-m3             # 검색용 임베딩 모델 (약 1.2GB)
 ```
@@ -46,4 +46,4 @@ shared/                  공용 코어: 설정·봉투 스키마·데이터·DB�
 comparison-ui/           4개 챗봇 동시 비교 화면 (Next.js — Story 4.1에서 초기화)
 ```
 
-기술 규칙(포트, 응답 봉투, 공정성 원칙 등)은 `_bmad-output/planning-artifacts/architecture/.../ARCHITECTURE-SPINE.md` 참조.
+기술 규칙(포트, 응답 봉투, 공정성 원칙 등)은 `_bmad-output/planning-artifacts/architecture/architecture-chatbot_lab-2026-07-05/ARCHITECTURE-SPINE.md` 참조.

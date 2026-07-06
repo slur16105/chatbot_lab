@@ -12,12 +12,18 @@ dependencies = [
     "langchain-ollama==1.1.0",
     "langgraph==1.2.7",
     "pydantic==2.13.4",
-    "pydantic-settings>=2.6",
+    "pydantic-settings==2.14.2",
     "supabase==2.31.0",
     "python-dotenv==1.2.2",
     "httpx==0.28.1",
     "ollama==0.6.2",
-    # workspace 멤버 — uv sync 한 번으로 전부 설치
+]
+
+# 챗봇 앱 4개는 개발 그룹으로 설치 (uv sync가 기본 포함).
+# [project].dependencies에 두지 않는 이유: shared를 소유한 루트 패키지가
+# 앱에 의존하는 역방향 그래프(AD-1 위반 소지)를 만들지 않기 위함.
+[dependency-groups]
+dev = [
     "plain-chatbot",
     "basic-rag-chatbot",
     "langchain-rag-chatbot",

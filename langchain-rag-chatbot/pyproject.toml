@@ -1,9 +1,12 @@
 [project]
 name = "langchain-rag-chatbot"
 version = "0.1.0"
-description = "chatbot_lab langchain-rag-chatbot — 검색→응답 흐름만 담는 얇은 앱 (AD-1)"
+description = "chatbot_lab 3단계: LangChain 체인으로 하위 질문 분해·검색하는 앱"
 requires-python = ">=3.13,<3.14"
-dependencies = []
+dependencies = ["chatbot-lab"]
+
+[tool.uv.sources]
+chatbot-lab = { workspace = true }
 
 [build-system]
 requires = ["hatchling"]

@@ -3,7 +3,7 @@ baseline_commit: 4b999cb1f6cbc2c4286d72f8d5eef96f6aa11f00
 ---
 # Story 1.1: 프로젝트 기반 셋업
 
-Status: review
+Status: done
 
 ## Story
 
@@ -37,6 +37,18 @@ so that 이후 모든 스토리가 동일한 기반 위에서 바로 시작할 �
 - [x] Task 5: README 실행 준비 절차 (AC: 4)
   - [x] Ollama 설치·모델 pull(`llama3.1:8b`, `bge-m3`), uv 설치, `uv sync`, `.env` 작성 절차
   - [x] 수작업 단계(Supabase 프로젝트 생성)는 Story 1.4에서 안내 예정임을 명시
+
+
+### Review Findings
+
+- [x] [Review][Patch] check_env가 항상 성공 출력 — 실패 경로 추가(.env 부재/OLLAMA_HOST 공백 시 exit 1, Supabase 공란은 경고만) [shared/config/check_env.py:18]
+- [x] [Review][Patch] 비밀 값 마스킹이 짧은 키의 대부분을 노출 — 앞 4자만 표시로 변경 [shared/config/check_env.py:12]
+- [x] [Review][Patch] 의존 방향 메타데이터 역전 해소 — 챗봇 멤버 4개를 루트 [project].dependencies에서 dependency-groups로 이동, 각 챗봇은 chatbot-lab 의존 선언(Task 2 취지 이행) [pyproject.toml:20]
+- [x] [Review][Patch] 챗봇 4개 pyproject description 복붙 오류 — 단계별 설명으로 수정 [plain-chatbot/pyproject.toml:4]
+- [x] [Review][Patch] pydantic-settings만 열린 핀(>=2.6) — 설치본 기준 정확 핀 [pyproject.toml:15]
+- [x] [Review][Patch] README 아키텍처 경로가 리터럴 '...' + ollama serve 안내 보완 [README.md:49]
+- [x] [Review][Defer] ROOT_DIR가 editable 설치 전제 — 로컬 워크스페이스 전용 프로젝트라 현 범위에서 비활성 시나리오, 배포(2차) 시 재검토 [shared/config/settings.py:14] — deferred
+- [x] [Review][Defer] 테스트/린트 도구 부재 — 스파인이 의도적으로 미결 처리한 항목(에픽 단계 결정 권장), 준비 점검 Minor에도 기록됨 — deferred
 
 ## Dev Notes
 
@@ -117,4 +129,5 @@ claude-fable-5
 
 ## Change Log
 
+- 2026-07-06: 코드 리뷰(3 레이어) — patch 6건 적용(check_env 실패 경로·마스킹 강화·의존 방향 정리·description 수정·핀 통일·README 경로), defer 2건 기록, status → done.
 - 2026-07-06: Story 1.1 구현 완료 — uv workspace·폴더 뼈대·설정 로더·README. 전 AC 검증 통과, status → review.

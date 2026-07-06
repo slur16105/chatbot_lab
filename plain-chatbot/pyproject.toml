@@ -1,9 +1,12 @@
 [project]
 name = "plain-chatbot"
 version = "0.1.0"
-description = "chatbot_lab plain-chatbot — 검색→응답 흐름만 담는 얇은 앱 (AD-1)"
+description = "chatbot_lab 1단계: 검색 없이 LLM 지식만으로 응답하는 기준선 앱"
 requires-python = ">=3.13,<3.14"
-dependencies = []
+dependencies = ["chatbot-lab"]
+
+[tool.uv.sources]
+chatbot-lab = { workspace = true }
 
 [build-system]
 requires = ["hatchling"]

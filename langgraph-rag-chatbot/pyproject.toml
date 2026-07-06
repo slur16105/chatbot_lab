@@ -1,9 +1,12 @@
 [project]
 name = "langgraph-rag-chatbot"
 version = "0.1.0"
-description = "chatbot_lab langgraph-rag-chatbot — 검색→응답 흐름만 담는 얇은 앱 (AD-1)"
+description = "chatbot_lab 4단계: LangGraph 판단·재검색 루프(최대 3회) 앱"
 requires-python = ">=3.13,<3.14"
-dependencies = []
+dependencies = ["chatbot-lab"]
+
+[tool.uv.sources]
+chatbot-lab = { workspace = true }
 
 [build-system]
 requires = ["hatchling"]
