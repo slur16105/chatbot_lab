@@ -82,6 +82,27 @@ uv run python -m shared.indexing.smoke_test
   - **그냥 켜지 마세요 (함정)**: RLS를 켜면서 접근 정책을 하나도 안 만들면 *모든 접근이 차단*되어 인덱싱·검색이 전부 멈춥니다. Supabase advisor가 띄우는 "RLS disabled" 경고만 보고 덜컥 켜면 오히려 앱이 고장납니다.
   - **켜야 하는 유일한 경우 (현재 계획엔 없음)**: 훗날 챗봇 서버를 거치지 않고 **브라우저가 공개(anon) 키로 Supabase를 직접** 읽도록 설계를 바꾼다면, 그땐 공개 키가 노출되므로 반드시 RLS를 켜고 "읽기만 허용" 같은 정책을 함께 붙여야 합니다.
 
+## 챗봇 실행
+
+### 1단계 Plain 챗봇 (:8001)
+
+검색 없이 LLM 지식만으로 답하는 기준선입니다.
+
+```bash
+uv run uvicorn plain_chatbot.main:app --port 8001    # 서버 기동
+
+# 질문 보내기 (별도 터미널)
+curl -s http://localhost:8001/ask -H 'Content-Type: application/json' \
+  -d '{"question": "대한민국의 수도는 어디인가요?"}'
+
+# 스모크 테스트 (서버 떠 있는 상태에서)
+uv run python plain-chatbot/smoke_test.py
+```
+
+- 모든 챗봇은 같은 응답 봉투(JSON)로 답합니다: `answer, references, sub_questions, iterations, metrics` — 정의는 `shared/schema/envelope.py` 1곳.
+- 실험 조건(모델·temperature·프롬프트·top-k 등)은 `shared/config/experiment.py` 1곳에서만 정의합니다(공정성 원칙 NFR-1). 앱 코드에 값을 직접 쓰지 않습니다.
+- 포트 고정: plain 8001 / basic-rag 8002 / langchain-rag 8003 / langgraph-rag 8004 / UI 3000.
+
 ## 폴더 구조
 
 ```

@@ -18,3 +18,9 @@
 
 - extension_in_public advisor — vector 확장이 public 스키마에 설치됨(Supabase security WARN). 권장은 별도 스키마(예: extensions) 이동이나, vector 타입·연산자(<=>) 한정이 스키마 전반에 파급되어 학습 단계 가독성을 해침. 단일 신뢰 앱·서비스키 접근 환경에선 위험 낮아 보류. 프로덕션 지향 시 `create extension vector with schema extensions;`로 재설치 검토.
 - 최종 건수 검증 게이트가 "테이블 총행 == 소스 문서 수"를 요구 — 소스가 줄거나 외부에서 행이 유입되면 오탐(특히 증분은 고아행을 지우지 않음). 현재 고정 1,996건 단일 데이터셋에선 무해. 데이터셋 갱신 파이프라인 도입 시 "todo doc_id 전부 존재" 기준으로 교체 검토.
+
+## Deferred from: code review of 2-1 (2026-07-06)
+
+- 응답 잘림 미감지 — MAX_TOKENS(num_predict) 도달 시 done_reason="length"인데 봉투·로그에 흔적 없음. RAG 단계(2.2+)에서 컨텍스트가 길어지면 잘림 빈도 상승 — shared/llm.py에서 done_reason 전달·로깅 검토.
+- 동시 요청 시 latency_ms에 Ollama 생성 큐 대기 포함 — 단일 사용자 로컬에선 무해. **Story 3.1 eval 러너는 봇별 순차 호출로 설계**해 이 왜곡을 회피할 것(4봇 병렬은 가능, 같은 봇에 동시 2요청 금지).
+- 초장문 question의 num_ctx 침묵 잘림 — 통제된 200문항 평가에선 위험 낮음. UI 노출 시 max_length 가드 검토.
