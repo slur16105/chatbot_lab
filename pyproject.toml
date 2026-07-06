@@ -17,8 +17,6 @@ dependencies = [
     "python-dotenv==1.2.2",
     "httpx==0.28.1",
     "ollama==0.6.2",
-    "pandas==3.0.3",
-    "pyarrow==24.0.0",
 ]
 
 # 챗봇 앱 4개는 개발 그룹으로 설치 (uv sync가 기본 포함).
@@ -26,6 +24,9 @@ dependencies = [
 # 앱에 의존하는 역방향 그래프(AD-1 위반 소지)를 만들지 않기 위함.
 [dependency-groups]
 dev = [
+    # 데이터 준비 전용 — 챗봇 앱 런타임에는 불필요
+    "pandas==3.0.3",
+    "pyarrow==24.0.0",
     "plain-chatbot",
     "basic-rag-chatbot",
     "langchain-rag-chatbot",

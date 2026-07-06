@@ -42,8 +42,9 @@ uv run python -m shared.data_prep.extract_hotpotqa
 ```
 
 - HotpotQA(HuggingFace `hotpotqa/hotpot_qa`, distractor/validation)에서 멀티홉 질문 200개 + 문단 1,996개를 추출합니다.
-- 원본(27.5MB)은 `shared/data/raw/`에 1회 캐시되고(커밋 제외), 산출물 `hotpotqa_en.json` / `docs_en.json`은 커밋됩니다.
-- 고정 시드(42)라 재실행해도 같은 결과가 나옵니다. 한국어 번역은 다음 단계에서 진행합니다.
+- 원본(27.5MB)은 `shared/data/raw/`에 1회 캐시되고(커밋 제외), 산출물 `hotpotqa_en.json` / `docs_en.json`은 커밋됩니다. 캐시를 갱신하려면 `shared/data/raw/hotpot_validation.parquet`을 지우고 재실행하세요.
+- 업스트림 리비전과 시드가 고정되어 재실행해도 같은 결과가 나옵니다. 한국어 번역은 다음 단계에서 진행합니다.
+- 이 스플릿의 난이도(difficulty)는 전부 "hard"입니다 — 비교 분석은 질문 유형(bridge/comparison) 기준으로 합니다.
 - 라이선스: HotpotQA는 **CC BY-SA 4.0** — 이 저장소의 서브셋·번역본도 동일 조건으로 공유됩니다.
 
 ## 폴더 구조

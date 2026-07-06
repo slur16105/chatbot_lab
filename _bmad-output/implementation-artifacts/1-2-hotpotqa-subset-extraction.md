@@ -3,7 +3,7 @@ baseline_commit: e095ed535dbe837899a7c12a4455daf607aeb2a0
 ---
 # Story 1.2: HotpotQA 서브셋 추출
 
-Status: review
+Status: done
 
 ## Story
 
@@ -36,6 +36,21 @@ So that 번역·인덱싱·평가가 하나의 원천 데이터를 공유한다.
   - [x] "문단이 곧 청크"인 이 데이터셋의 특성과, 문단 크기가 검색에 주는 영향 설명
 - [x] Task 5: README에 데이터 준비 섹션 추가 (NFR-2)
   - [x] 실행 명령, 캐시 위치, 라이선스 고지(CC BY-SA 4.0 — 번역·서브셋도 동일 조건 공유)
+
+
+### Review Findings
+
+- [x] [Review][Patch] 원자적 다운로드(tmp→rename)+httpx 타임아웃 [shared/data_prep/extract_hotpotqa.py]
+- [x] [Review][Patch] 업스트림 리비전 고정(1908d6af) — main 의존 제거 [extract_hotpotqa.py]
+- [x] [Review][Patch] 문장 결합 공백 정규화 — 붙음 18→16건(잔여는 전부 원본 내부 특성, Zion.T 등 정상 표기 포함) [extract_hotpotqa.py]
+- [x] [Review][Patch] 동일 title·상이 content 충돌 감지 경고(현 샘플 0건) [extract_hotpotqa.py]
+- [x] [Review][Patch] pandas/pyarrow → dev 그룹 이동(챗봇 런타임 의존성 분리) [pyproject.toml]
+- [x] [Review][Patch] validate 확대: id 중복·멀티홉 근거≥2·빈 content·answer strip [extract_hotpotqa.py]
+- [x] [Review][Patch] encoding=utf-8·후행 개행·indent=2, 에러 stderr 출력 [extract_hotpotqa.py]
+- [x] [Review][Patch] 샘플링 배분량 가드(0≤n≤pool) [extract_hotpotqa.py]
+- [x] [Review][Patch] README: 캐시 갱신법·difficulty=hard 명시, 수치 문구 완화 [README.md]
+
+기각 3건: difficulty 상수화(이미 문서화된 스플릿 특성), README 수치 이중관리(리비전 고정으로 안정화됨), 사문 doc_id 중복검사(validate 개편으로 해소).
 
 ## Dev Notes
 
@@ -100,4 +115,5 @@ claude-fable-5
 
 ## Change Log
 
+- 2026-07-06: 코드 리뷰(3 레이어) — patch 9건 적용(원자적 다운로드·리비전 고정·공백 정규화·충돌 감지·의존성 분리·검증 확대 등), 데이터 재생성·재현성 재검증, status → done.
 - 2026-07-06: Story 1.2 구현 완료 — HF parquet 추출·층화 샘플링·무결성 검증·데이터 투어. 전 AC 통과, status → review.

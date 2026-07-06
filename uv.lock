@@ -126,8 +126,6 @@ dependencies = [
     { name = "langchain-ollama" },
     { name = "langgraph" },
     { name = "ollama" },
-    { name = "pandas" },
-    { name = "pyarrow" },
     { name = "pydantic" },
     { name = "pydantic-settings" },
     { name = "python-dotenv" },
@@ -140,7 +138,9 @@ dev = [
     { name = "basic-rag-chatbot" },
     { name = "langchain-rag-chatbot" },
     { name = "langgraph-rag-chatbot" },
+    { name = "pandas" },
     { name = "plain-chatbot" },
+    { name = "pyarrow" },
 ]
 
 [package.metadata]
@@ -152,8 +152,6 @@ requires-dist = [
     { name = "langchain-ollama", specifier = "==1.1.0" },
     { name = "langgraph", specifier = "==1.2.7" },
     { name = "ollama", specifier = "==0.6.2" },
-    { name = "pandas", specifier = "==3.0.3" },
-    { name = "pyarrow", specifier = "==24.0.0" },
     { name = "pydantic", specifier = "==2.13.4" },
     { name = "pydantic-settings", specifier = "==2.14.2" },
     { name = "python-dotenv", specifier = "==1.2.2" },
@@ -166,7 +164,9 @@ dev = [
     { name = "basic-rag-chatbot", editable = "basic-rag-chatbot" },
     { name = "langchain-rag-chatbot", editable = "langchain-rag-chatbot" },
     { name = "langgraph-rag-chatbot", editable = "langgraph-rag-chatbot" },
+    { name = "pandas", specifier = "==3.0.3" },
     { name = "plain-chatbot", editable = "plain-chatbot" },
+    { name = "pyarrow", specifier = "==24.0.0" },
 ]
 
 [[package]]
