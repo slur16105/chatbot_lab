@@ -66,6 +66,7 @@ development_status:
   3-2-metrics-recall: done
   3-3-llm-judging: done
   3-4-report-graphs: done
+  3-5-topk-contrast-experiment: done
   epic-3-retrospective: optional
   epic-4: backlog
   4-1-ui-skeleton-tokens: backlog
