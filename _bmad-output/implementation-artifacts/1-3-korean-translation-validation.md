@@ -3,7 +3,7 @@ baseline_commit: 673faeeb2e0e3da1abcfac6d6970bfd433b1cacc
 ---
 # Story 1.3: 한국어 배치 번역과 정답 보존 검증
 
-Status: review
+Status: done
 
 ## Story
 
@@ -27,6 +27,19 @@ So that 이후 실험이 번역 품질 노이즈 없이 공정하게 진행된�
 - [x] Task 4: 검증 스크립트 `shared/data_prep/validate_translation.py` — 스키마·answer-span 전 건 검사, 위반 시 exit 1 + 목록 리포트
 - [x] Task 5: 위반 건 수정 재번역 → 재검증 (0건 또는 사유 문서화)
 - [x] Task 6: `sample_questions.json` 생성(번역된 멀티홉 질문 중 시연용 선별) + README 갱신
+
+
+### Review Findings
+
+- [x] [Review][Patch] 정답 정밀도 복원 1건: 5a761e85 '캐나다'→'캐나다 British Columbia주' (문서 내 표현 실존)
+- [x] [Review][Patch] 검증기 강화: 스키마 필드 가드(KeyError 방지)·질문 id 집합/중복·doc_id 리스트 중복·supporting 문서 실존 구분 보고·NFC 정규화·YESNO 변형(아니요/네)·문서 번역 누락 검사(내용=제목 예외)·sample_questions 무결성
+- [x] [Review][Patch] README 정정: "정답 그대로 보존"→"한국어 문서 표현 채택, ko gold가 채점 기준" 명시, "200/200"→"190 검사+10 면제"
+- [x] [Review][Patch] 미번역 의심 1건 조사 → 원문 자체가 제목뿐인 문서로 판명(데이터 정상), 검증기에 예외 규칙 반영
+- [x] [Review][Patch] Bougainville 정답: ko가 영어 원본보다 정확(전체 제목) — 유지 결정 기록
+- [x] [Review][Defer] 질문 문체 혼재(인가?/인가요?) — deferred-work.md, Epic 4 중 통일 검토
+- [x] [Review][Defer] 채점 루브릭 전달 노트(ko gold·의미 축약 소수 건) — deferred-work.md → Story 3.3
+
+기각 3건: en/ko gold 불일치 자체(정상 번역·ko가 기준), 짧은 정답 우연 일치 가능성(채점은 LLM 의미 판정이 최종 방어선), '5막' 단위 추가(의미 동일).
 
 ## Dev Notes
 
@@ -66,4 +79,5 @@ claude-fable-5
 
 ## Change Log
 
+- 2026-07-06: 코드 리뷰(3 레이어+품질 표본 감사) — patch 5건 적용, 검증기 강화 후 재통과(190 span+10 면제), status → done.
 - 2026-07-06: Story 1.3 구현 완료 — 배치 번역(24팀)·독립 전수 검증 통과, status → review.

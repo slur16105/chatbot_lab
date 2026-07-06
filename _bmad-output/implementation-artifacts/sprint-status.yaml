@@ -51,7 +51,7 @@ development_status:
   epic-1: in-progress
   1-1-project-foundation-setup: done
   1-2-hotpotqa-subset-extraction: done
-  1-3-korean-translation-validation: review
+  1-3-korean-translation-validation: done
   1-4-supabase-indexing: backlog
   epic-1-retrospective: optional
   epic-2: backlog

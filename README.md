@@ -50,8 +50,8 @@ uv run python -m shared.data_prep.extract_hotpotqa
 
 `hotpotqa_ko.json`(질문 200) / `docs_ko.json`(문단 1,996) / `sample_questions.json`(시연용 10)은 Claude Code 세션에서 배치 번역으로 1회 생성되었습니다 (실시간 번역 없음).
 
-- 번역 원칙: 고유명사(인명·지명·작품명)는 원문 영어 유지 — 정답 표현이 번역 문서에 그대로 보존되도록 하는 전략입니다. doc_id·title도 원문 유지(조인 키).
-- 검증: `uv run python -m shared.data_prep.validate_translation` — answer-span(정답⊂근거 문서 번역본) 전수 검사, 200/200 통과.
+- 번역 원칙: 고유명사(인명·지명·작품명)는 원문 영어 유지, doc_id·title도 원문 유지(조인 키). **정답은 한국어 근거 문서의 표현을 기준으로 채택**되므로 영어 원본 정답과 문자열이 다를 수 있습니다(예: 'Rooster'→'수탉') — **이 프로젝트의 채점 기준(gold)은 한국어 정답**입니다.
+- 검증: `uv run python -m shared.data_prep.validate_translation` — answer-span(정답⊂근거 문서 번역본) 190건 검사 + 예/아니오 10건 면제, id·스키마·번역 누락·샘플 무결성 포함 전 항목 통과.
 - 재번역이 필요하면 배치 절차는 Story 1.3 문서(_bmad-output/implementation-artifacts/1-3-korean-translation-validation.md) 참조.
 - 라이선스: HotpotQA는 **CC BY-SA 4.0** — 이 저장소의 서브셋·번역본도 동일 조건으로 공유됩니다.
 
