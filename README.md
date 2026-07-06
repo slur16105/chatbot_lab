@@ -45,6 +45,14 @@ uv run python -m shared.data_prep.extract_hotpotqa
 - 원본(27.5MB)은 `shared/data/raw/`에 1회 캐시되고(커밋 제외), 산출물 `hotpotqa_en.json` / `docs_en.json`은 커밋됩니다. 캐시를 갱신하려면 `shared/data/raw/hotpot_validation.parquet`을 지우고 재실행하세요.
 - 업스트림 리비전과 시드가 고정되어 재실행해도 같은 결과가 나옵니다. 한국어 번역은 다음 단계에서 진행합니다.
 - 이 스플릿의 난이도(difficulty)는 전부 "hard"입니다 — 비교 분석은 질문 유형(bridge/comparison) 기준으로 합니다.
+
+### 한국어 번역 (1회 완료된 공정)
+
+`hotpotqa_ko.json`(질문 200) / `docs_ko.json`(문단 1,996) / `sample_questions.json`(시연용 10)은 Claude Code 세션에서 배치 번역으로 1회 생성되었습니다 (실시간 번역 없음).
+
+- 번역 원칙: 고유명사(인명·지명·작품명)는 원문 영어 유지 — 정답 표현이 번역 문서에 그대로 보존되도록 하는 전략입니다. doc_id·title도 원문 유지(조인 키).
+- 검증: `uv run python -m shared.data_prep.validate_translation` — answer-span(정답⊂근거 문서 번역본) 전수 검사, 200/200 통과.
+- 재번역이 필요하면 배치 절차는 Story 1.3 문서(_bmad-output/implementation-artifacts/1-3-korean-translation-validation.md) 참조.
 - 라이선스: HotpotQA는 **CC BY-SA 4.0** — 이 저장소의 서브셋·번역본도 동일 조건으로 공유됩니다.
 
 ## 폴더 구조

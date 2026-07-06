@@ -1,0 +1,2202 @@
+[
+  {
+    "id": "5a70f11a5542994082a3e40b",
+    "question": "Schapendoes와 Bull Terrier 중 더 많은 수의 다른 견종에 기원을 둔 견종은 무엇인가?",
+    "answer": "Bull Terrier",
+    "supporting_doc_ids": [
+      "Bull Terrier (Miniature)",
+      "Schapendoes"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5a7108fa5542994082a3e4ef",
+    "question": "Battle of Cold Harbor와 Second Battle of Bull Run 중 먼저 벌어진 전투는 무엇인가?",
+    "answer": "Second Battle of Bull Run",
+    "supporting_doc_ids": [
+      "Battle of Cold Harbor",
+      "Second Battle of Bull Run"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5a714f6f5542994082a3e7b3",
+    "question": "Collier Area Transit 시스템이 서비스하는 카운티에는 몇 명이 살고 있는가?",
+    "answer": "321,520",
+    "supporting_doc_ids": [
+      "Collier Area Transit",
+      "Collier County, Florida"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a7248665542990c210a40b1",
+    "question": "스트라이커 Frederico Chaves Guedes가 뛰었던 프로 축구팀의 속칭은 무엇인가?",
+    "answer": "수탉",
+    "supporting_doc_ids": [
+      "Clube Atlético Mineiro",
+      "Fred (footballer)"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a72abb95542992359bc3162",
+    "question": "Cars 3와 Smith! 중 3D 컴퓨터 애니메이션이 아닌 영화는 무엇인가?",
+    "answer": "Smith!",
+    "supporting_doc_ids": [
+      "Cars 3",
+      "Smith!"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5a7344e95542991f9a20c6ce",
+    "question": "FutureSex/LoveSounds의 수록곡이 차트 1위였을 때 4위에 있던 노래는 무엇인가?",
+    "answer": "Rudebox",
+    "supporting_doc_ids": [
+      "Rudebox (song)",
+      "SexyBack"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a7354e35542994cef4bc55b",
+    "question": "미니앨범 Code#01을 발표한 아티스트의 두 번째 EP의 이름은 무엇인가?",
+    "answer": "Code#02 Pretty Pretty",
+    "supporting_doc_ids": [
+      "Code 02 Pretty Pretty",
+      "Ladies' Code"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a73984355429908901be307",
+    "question": "컨트리 팝 곡 \"Fifteen\"을 부른 싱어송라이터는 누구인가?",
+    "answer": "Taylor Swift",
+    "supporting_doc_ids": [
+      "Fifteen (song)",
+      "Taylor Swift"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a73cf5e55429978a71e909f",
+    "question": "Red Raiders를 여러 차례 위닝 시즌으로 이끈 후, Mike Leach는 현재 어디에서 코치를 맡고 있는가?",
+    "answer": "Washington State",
+    "supporting_doc_ids": [
+      "2012 Washington State Cougars football team",
+      "Mike Leach (American football coach)"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a73d3ea5542992d56e7e3af",
+    "question": "아메리카 원주민에 대한 경찰의 괴롭힘과 인종차별 사건에 대응하는 American Indian Movement에 참여한 것으로 알려진 아메리카 원주민 활동가는 누구인가?",
+    "answer": "Arlo Looking Cloud",
+    "supporting_doc_ids": [
+      "American Indian Movement",
+      "Arlo Looking Cloud"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a7528e955429929fddd850e",
+    "question": "Reunions 잡지와 Money 중 먼저 발행을 시작한 잡지는 무엇인가?",
+    "answer": "Money",
+    "supporting_doc_ids": [
+      "Money (magazine)",
+      "Reunions magazine"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5a7557d75542992d0ec05f68",
+    "question": "\"Roseanne\"에 출연한 스타 중 Scream 2에 나온 사람은 누구인가?",
+    "answer": "Laurie Metcalf",
+    "supporting_doc_ids": [
+      "Laurie Metcalf",
+      "Scream 2"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a758ce05542992db947367c",
+    "question": "Jenny Bae와 Lionel Richie 중 누가 더 어린가?",
+    "answer": "Jenny Bae",
+    "supporting_doc_ids": [
+      "Jenny Bae",
+      "Lionel Richie"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a75d8dc5542992db94736f0",
+    "question": "Andrea Camplone은 22개 팀이 참가하는 어떤 대회의 축구 감독인가?",
+    "answer": "Serie B",
+    "supporting_doc_ids": [
+      "Andrea Camplone",
+      "Serie B"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a761e855542994ccc9186e0",
+    "question": "Catcha Lake와 Hedley Mascot Mine은 어디에 위치해 있는가?",
+    "answer": "캐나다",
+    "supporting_doc_ids": [
+      "Catcha Lake",
+      "Hedley Mascot Mine"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5a76cb9b55429966f1a36bf2",
+    "question": "David Stern이 NBA 커미셔너에서 물러난 후, 그의 뒤를 이어 현재 커미셔너가 된 미국의 변호사이자 사업가는 누구인가?",
+    "answer": "Adam Silver",
+    "supporting_doc_ids": [
+      "Adam Silver",
+      "Commissioner of the NBA"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a772c925542993735360208",
+    "question": "Polarity와 The Farming Game 중 먼저 출시된 것은 무엇인가?",
+    "answer": "The Farming Game",
+    "supporting_doc_ids": [
+      "Polarity (game)",
+      "The Farming Game"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5a7759dd5542994aec3b729f",
+    "question": "Anthony Precourt가 소유하고 은퇴한 미국 축구 선수가 감독을 맡고 있는 Major League Soccer 팀은 어디인가?",
+    "answer": "Columbus Crew Soccer Club",
+    "supporting_doc_ids": [
+      "Columbus Crew SC",
+      "Gregg Berhalter"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a7769a35542993569682d8f",
+    "question": "Baghdad ER과 The Ten-Year Lunch 중 먼저 공개된 다큐멘터리는 무엇인가?",
+    "answer": "The Ten-Year Lunch",
+    "supporting_doc_ids": [
+      "Baghdad ER",
+      "The Ten-Year Lunch"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5a77727555429972597f1540",
+    "question": "2007년 Studio 60 on the Sunset Strip에 출연했고 2014년 American Horror Story에 출연한 배우는 누구인가?",
+    "answer": "Sarah Paulson",
+    "supporting_doc_ids": [
+      "Blood Bath (American Horror Story)",
+      "Sarah Paulson"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a77984d5542992a6e59df14",
+    "question": "Henry Moore와 John Wesley가 공통으로 가진 직업은 무엇인가?",
+    "answer": "목사",
+    "supporting_doc_ids": [
+      "Henry Moore (biographer)",
+      "John Wesley"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a77ace855429967ab105223",
+    "question": "주도가 Ciudad Victoria이며 북부메뚜기쥐가 서식하는 곳은 어디인가?",
+    "answer": "Tamaulipas",
+    "supporting_doc_ids": [
+      "Northern grasshopper mouse",
+      "Tamaulipas"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a78ce5d55429974737f78ac",
+    "question": "덴마크 최남단 행정 지역은 어떤 제품을 생산하는 것으로 잘 알려져 있는가?",
+    "answer": "맥주와 청량음료",
+    "supporting_doc_ids": [
+      "Faxe",
+      "Region Zealand"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a78db8055429970f5fffdb2",
+    "question": "Flyboys에는 \"127 Hours\"로 Academy Award 후보에 오른 어느 배우가 출연했는가?",
+    "answer": "James Franco",
+    "supporting_doc_ids": [
+      "Flyboys (film)",
+      "James Franco"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a79332555429907847277e7",
+    "question": "Bryce Courtenay와 Juan Carlos Onetti 중 누가 먼저 사망했는가?",
+    "answer": "Juan Carlos Onetti",
+    "supporting_doc_ids": [
+      "Bryce Courtenay",
+      "Juan Carlos Onetti"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5a79be0e5542994f819ef084",
+    "question": "Taylor Swift가 2012년 10월 22일 발매한 앨범의 투어는 언제 시작되었는가?",
+    "answer": "2013년 3월 13일",
+    "supporting_doc_ids": [
+      "Red (Taylor Swift album)",
+      "The Red Tour"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a79d2fe5542994f819ef0c3",
+    "question": "Aleksandr Ivanovsky와 Arthur Lubin 중 누가 먼저 태어났는가?",
+    "answer": "Aleksandr Ivanovsky",
+    "supporting_doc_ids": [
+      "Aleksandr Ivanovsky",
+      "Arthur Lubin"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5a7a0201554299029c4b5f9e",
+    "question": "2000년 하계 올림픽 야구에서 Team USA의 선발 투수 중 1977년 8월 29일에 태어나지 않은 선수는 누구인가?",
+    "answer": "Ben Sheets",
+    "supporting_doc_ids": [
+      "Baseball at the 2000 Summer Olympics",
+      "Roy Oswalt"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a7a15d35542996a35c170c4",
+    "question": "1970 French Open에서 단식 타이틀을 차지했고 현재 기독교 목사로 활동하는 인물은 어느 도시에 살고 있는가?",
+    "answer": "Western Australia주 Perth",
+    "supporting_doc_ids": [
+      "1970 French Open",
+      "Margaret Court"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a7a276d5542996c55b2dd27",
+    "question": "The Merrie Monarch의 시종장이자 군사 참모부 대령이었던 사람은 누구인가?",
+    "answer": "Charles Hastings Judd",
+    "supporting_doc_ids": [
+      "Charles Hastings Judd",
+      "Kalākaua"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a7a562355429941d65f25ba",
+    "question": "3루수 타격왕에 관한 Bill Madlock의 기록을 넘어선 선수는 어느 팀에서 World Series 우승을 차지했는가?",
+    "answer": "New York Yankees",
+    "supporting_doc_ids": [
+      "Bill Madlock",
+      "Wade Boggs"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a7a9ed55542995eb53be87d",
+    "question": "어느 왕이 John Erskine, Earl of Mar의 관직을 박탈했는가?",
+    "answer": "George I",
+    "supporting_doc_ids": [
+      "George I of Great Britain",
+      "John Erskine, Earl of Mar (1675–1732)"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a7ae38c5542992d025e6721",
+    "question": "Teinosuke Kinugasa와 Don O. Newland 중 사망 당시 나이가 더 많았던 사람은 누구인가?",
+    "answer": "Teinosuke Kinugasa",
+    "supporting_doc_ids": [
+      "Don O. Newland",
+      "Teinosuke Kinugasa"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5a7af23a55429931da12c994",
+    "question": "Candace Flynn의 목소리를 맡은 배우는 어떤 프로그램으로 주류에서 성공을 거두었는가?",
+    "answer": "The Suite Life of Zack & Cody",
+    "supporting_doc_ids": [
+      "Ashley Tisdale",
+      "Candace Flynn"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a7af32e55429931da12c99c",
+    "question": "노래 \"Judgment Night\"는 Onyx와 어느 도시에서 결성된 헤비메탈 밴드의 협업이었는가?",
+    "answer": "New York의 Brooklyn",
+    "supporting_doc_ids": [
+      "Biohazard (band)",
+      "Judgment Night (soundtrack)"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a7b73ad5542997c3ec9718c",
+    "question": "1990년 영화 Lionheart에 주연으로 출연한 배우는 어떤 유형의 영화로 가장 잘 알려져 있는가?",
+    "answer": "무술 액션 영화",
+    "supporting_doc_ids": [
+      "Jean-Claude Van Damme",
+      "Lionheart (1990 film)"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a7b89a3554299294a54a9e3",
+    "question": "Big Daddy는 몇 장 이상 판매된 시리즈에 등장하는 가공의 캐릭터인가?",
+    "answer": "2,500만 장",
+    "supporting_doc_ids": [
+      "Big Daddy (BioShock)",
+      "BioShock (series)"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a7b8cc7554299294a54a9ea",
+    "question": "Mr. Wilson's Cabinet of Wonder: Pronged Ants, Horned Humans, Mice on Toast, and Other Marvels of Jurassic Technology는 어느 도시에 위치한 박물관에 관한 책인가?",
+    "answer": "Los Angeles",
+    "supporting_doc_ids": [
+      "Mr. Wilson's Cabinet of Wonder",
+      "Museum of Jurassic Technology"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a7bea3d5542996dd594b847",
+    "question": "\"Once Upon a Time\" 초반 시즌에서 Robin Hood를 연기한, 1978년생 웨일스 배우를 대신한 배우는 누구인가?",
+    "answer": "Sean Maguire",
+    "supporting_doc_ids": [
+      "Robin Hood (Once Upon a Time)",
+      "Tom Ellis (actor)"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a7cc700554299452d57ba4e",
+    "question": "Richard Heffner의 A Documentary History of the United States에 수록된 Abraham Lincoln의 연설은 무엇인가?",
+    "answer": "Gettysburg Address",
+    "supporting_doc_ids": [
+      "Gettysburg Address",
+      "Richard Heffner"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a7cce4b554299683c1c6388",
+    "question": "CKY와 Violent Femmes 중 먼저 결성된 미국 밴드는 무엇인가?",
+    "answer": "Violent Femmes",
+    "supporting_doc_ids": [
+      "CKY (band)",
+      "Violent Femmes"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5a7d003b55429907fabef0a1",
+    "question": "Vladimir Nabokov와 Harper Lee 중 누가 먼저 태어났는가?",
+    "answer": "Vladimir Vladimirovich Nabokov",
+    "supporting_doc_ids": [
+      "Harper Lee",
+      "Vladimir Nabokov"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5a7d70d45542990b8f50398a",
+    "question": "Muppet Treasure Island와 Million Dollar Arm 중 먼저 개봉한 영화는 무엇인가?",
+    "answer": "Muppet Treasure Island",
+    "supporting_doc_ids": [
+      "Million Dollar Arm",
+      "Muppet Treasure Island"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5a7e05635542995f4f40238f",
+    "question": "Katherine Ann Dettwyler가 사망에 대해 발언한 뒤 재임용되지 못하게 만든 그 학생은 몇 년 몇 월에 North Korea에서 체포되었는가?",
+    "answer": "2016년 1월",
+    "supporting_doc_ids": [
+      "Katherine Ann Dettwyler",
+      "Otto Warmbier"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a7e1a5455429965cec5ea5f",
+    "question": "Moonlight에는 Hawaii Five-0 리메이크에서 누구 역을 연기한 배우가 주연으로 출연했는가?",
+    "answer": "Steve McGarrett",
+    "supporting_doc_ids": [
+      "Alex O'Loughlin",
+      "Moonlight (TV series)"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a7e71ab55429949594199bc",
+    "question": "Perfect Imperfection은 어떤 텔레비전 드라마 배역으로 가장 잘 알려진 한국 배우가 출연한 2016년 중국 로맨틱 드라마 영화이다. 그 드라마는 무엇인가?",
+    "answer": "Reunited Worlds",
+    "supporting_doc_ids": [
+      "Ahn Jae-hyun",
+      "Perfect Imperfection (film)"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a7ec95b55429934daa2fc67",
+    "question": "Gregory La Cava와 Mike Judge는 둘 다 배우였는가?",
+    "answer": "아니오",
+    "supporting_doc_ids": [
+      "Gregory La Cava",
+      "Mike Judge"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5a7f89c75542994857a76775",
+    "question": "대수기하학의 용어는 일반적 방법들의 도입으로 급격하게 변했는데, 이를 시작한 수학자는 어느 나라 사람인가?",
+    "answer": "독일",
+    "supporting_doc_ids": [
+      "David Hilbert",
+      "Glossary of classical algebraic geometry"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a7fb23f5542994857a767be",
+    "question": "클레멘타인이 오렌지보다 적게 함유한 유기물의 화학식은 무엇인가?",
+    "answer": "CHO",
+    "supporting_doc_ids": [
+      "Citric acid",
+      "Clementine"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a802ff25542992bc0c4a6d2",
+    "question": "Geoff LaTulippe는 미국 작가로, 그의 가장 잘 알려진 작품은 누가 감독했는가?",
+    "answer": "Nanette Burstein",
+    "supporting_doc_ids": [
+      "Geoff LaTulippe",
+      "Going the Distance (2010 film)"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a8038b55542996402f6a485",
+    "question": "Fugitive in Trieste에 출연한 배우 Jacques Sernas는 어느 나라 출신이었나요?",
+    "answer": "Lithuania 태생의 프랑스",
+    "supporting_doc_ids": [
+      "Fugitive in Trieste",
+      "Jacques Sernas"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a807b44554299485f59860a",
+    "question": "Klemzig Interchange가 속한 급행 교통 시스템은 누가 고안했나요?",
+    "answer": "Daimler-Benz",
+    "supporting_doc_ids": [
+      "Klemzig Interchange",
+      "O-Bahn Busway"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a8080365542992097ad2fed",
+    "question": "수소를 차량 탑재 연료로 사용해 동력을 얻는 차량은 플렉스 퓨얼 차량과 바이퓨얼 차량 중 어느 쪽에 해당하나요?",
+    "answer": "바이퓨얼 차량",
+    "supporting_doc_ids": [
+      "Flexible-fuel vehicle",
+      "Hydrogen vehicle"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a80a1b25542992bc0c4a78c",
+    "question": "Edward H. Griffith나 Edward Burns 중 독일 출신인 사람이 있나요?",
+    "answer": "아니오",
+    "supporting_doc_ids": [
+      "Edward Burns",
+      "Edward H. Griffith"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5a810506554299260e20a202",
+    "question": "Ghost Quartet을 작곡한 이 미국 작곡가의 생년월일은 언제인가요?",
+    "answer": "1976년 1월 4일",
+    "supporting_doc_ids": [
+      "Dave Malloy",
+      "Ghost Quartet"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a8359c7554299123d8c20fb",
+    "question": "1972년 여름, \"Metal Guru\"는 T. Rex와 그 리드 싱어의 마지막 UK 1위 곡이었습니다. 그 리드 싱어의 이름은 무엇인가요?",
+    "answer": "Marc Bolan",
+    "supporting_doc_ids": [
+      "Marc Bolan",
+      "Metal Guru"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a843f305542996488c2e51d",
+    "question": "One Direction 멤버가 만든 음반 Flicker는 언제 발매될 예정인가요?",
+    "answer": "2017년 10월 20일",
+    "supporting_doc_ids": [
+      "Flicker (album)",
+      "Niall Horan"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a84be095542992a431d1a97",
+    "question": "Barnes v. Glen Theatre, Inc.와 Diamond v. Chakrabarty 중 어느 판례가 먼저 나왔나요?",
+    "answer": "Diamond v. Chakrabarty",
+    "supporting_doc_ids": [
+      "Barnes v. Glen Theatre, Inc.",
+      "Diamond v. Chakrabarty"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5a84c4b05542991dd0999deb",
+    "question": "Forman Christian College와 Purbanchal University는 둘 다 공립 학교인가요?",
+    "answer": "아니오",
+    "supporting_doc_ids": [
+      "Forman Christian College",
+      "Purbanchal University"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5a84f7255542991dd0999e33",
+    "question": "Central African Republic과 국경을 접하고, Libya의 남쪽이자 Niger의 동쪽에 있는 나라는 어디인가요?",
+    "answer": "Republic of Chad",
+    "supporting_doc_ids": [
+      "Chad",
+      "Geography of the Central African Republic"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a855b5c5542997b5ce3ffeb",
+    "question": "Mountain Valley High School 재학생들이 거주하며 2010년 기준 인구가 약 2,600명인 이 타운의 주력 산업은 무엇인가요?",
+    "answer": "제지 산업",
+    "supporting_doc_ids": [
+      "Mexico, Maine",
+      "Mountain Valley High School"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a85ac1e5542997b5ce4001f",
+    "question": "Rippchen과 함께 보통 곁들여 마시는 음료의 알코올 함량은 얼마인가요?",
+    "answer": "4.8%~7.0%",
+    "supporting_doc_ids": [
+      "Apfelwein",
+      "Frankfurter Rippchen"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a85ecf25542991dd0999ec6",
+    "question": "\"Carry On\" 영화 배우 Sid James와 Barbara Windsor의 관계를 그린 2000년 TV 영화에서, Olivier Award를 두 차례 수상한 영국 여배우의 상대역을 연기한 사람은 누구인가요?",
+    "answer": "Geoffrey Hutchings",
+    "supporting_doc_ids": [
+      "Cor, Blimey!",
+      "Samantha Spiro"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a862da855429960ec39b640",
+    "question": "Alex Rodriguez가 두 차례 수상한 상을 후원하는 회사는 어디인가요?",
+    "answer": "Rawlings",
+    "supporting_doc_ids": [
+      "Alex Rodriguez",
+      "Rawlings Gold Glove Award"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a863b87554299211dda2ab7",
+    "question": "1990년 코미디 앨범 Leader of the Banned를 발표한, Pentecostal 설교자 출신 인물은 누구인가요?",
+    "answer": "Sam Kinison",
+    "supporting_doc_ids": [
+      "Leader of the Banned",
+      "Sam Kinison"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a8645825542991e771815eb",
+    "question": "Deckers Creek는 지류인데, 이 하천이 시작되는 서쪽 지역의 이름은 누구의 이름을 딴 것인가요?",
+    "answer": "Richard Arthur",
+    "supporting_doc_ids": [
+      "Arthurdale, West Virginia",
+      "Deckers Creek"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a86578755429960ec39b668",
+    "question": "Shangy's와의 유통 계약을 위반한 세계 최대 맥주 생산업체가 2008년에 인수한 회사의 이름은 무엇인가요?",
+    "answer": "Anheuser-Busch",
+    "supporting_doc_ids": [
+      "InBev",
+      "Javad Hadian"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a866c04554299211dda2b25",
+    "question": "Pterostyrax와 Dregea는 둘 다 아시아 원산인가요?",
+    "answer": "예",
+    "supporting_doc_ids": [
+      "Dregea",
+      "Pterostyrax"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5a86edcc55429960ec39b6da",
+    "question": "시트콤 \"Friends\"에서 Rachel Green을 연기했고 영화 \"She's Funny That Way\"에 출연한 여배우는 누구인가요?",
+    "answer": "Jennifer Aniston",
+    "supporting_doc_ids": [
+      "Jennifer Aniston",
+      "She's Funny That Way (film)"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a8753c05542994846c1cd62",
+    "question": "2004-2005 Minnesota Timberwolves 시즌 이전에 Sam Cassell은 어떤 타이틀에 선정된 바 있나요?",
+    "answer": "All-NBA Team",
+    "supporting_doc_ids": [
+      "2004–05 Minnesota Timberwolves season",
+      "Sam Cassell"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a8760e75542996e4f3087af",
+    "question": "\"Whatever Happened to... Robot Jones?\"가 포함된 시리즈 총칭이 방영되었던 금요일 밤 프로그램 블록은 무엇인가요?",
+    "answer": "Cartoon Cartoon Fridays",
+    "supporting_doc_ids": [
+      "Cartoon Cartoons",
+      "Whatever Happened to... Robot Jones?"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a87b93c5542996e4f3088ec",
+    "question": "Oppenheimer 보안 청문회는 어느 연구소의 전시 책임자의 교우 관계를 조사했나요?",
+    "answer": "Los Alamos",
+    "supporting_doc_ids": [
+      "J. Robert Oppenheimer",
+      "Oppenheimer security hearing"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a87bd4e5542996432c57279",
+    "question": "The First Church of Springfield의 목사는 누구를 도와 진화론 교육을 불법으로 만들었나요?",
+    "answer": "Ned Flanders",
+    "supporting_doc_ids": [
+      "Reverend Lovejoy",
+      "The Monkey Suit"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a88fc4255429938390d4019",
+    "question": "Kevin Tent가 감독하고 Mia Jones 역으로 알려진 불가리아계 캐나다인 여배우가 출연하는 코미디 영화는 언제 주문형 비디오 서비스로 출시되나요?",
+    "answer": "2017년 9월 25일",
+    "supporting_doc_ids": [
+      "Crash Pad",
+      "Nina Dobrev"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a89007355429938390d4026",
+    "question": "Rafael Casal 그리고 Mos Def 두 사람 모두와 함께 작업한 Brooklyn 출신 래퍼는 누구인가요?",
+    "answer": "Talib Kweli",
+    "supporting_doc_ids": [
+      "Mos Def",
+      "Rafael Casal"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a895d305542993b751ca931",
+    "question": "Lewis Young의 형 Ashley Young은 어느 축구팀에서 뛰고 있나요?",
+    "answer": "Premier League 클럽 Manchester United와 England 국가대표팀",
+    "supporting_doc_ids": [
+      "Ashley Young",
+      "Lewis Young"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a89dfcc55429946c8d6e9f0",
+    "question": "Cryptanthus와 Gagea는 둘 다 속(genus)인가요?",
+    "answer": "예",
+    "supporting_doc_ids": [
+      "Cryptanthus",
+      "Gagea"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5a89e4585542992e4fca8454",
+    "question": "George Reed는 어느 Drake University 출신 선수와 함께 CFL 역사상 가장 위대한 러닝백 중 한 명으로 꼽히나요?",
+    "answer": "Johnny D. Bright",
+    "supporting_doc_ids": [
+      "George Reed (Canadian football)",
+      "Johnny Bright"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a8a1aea5542992e4fca8508",
+    "question": "Myles Kennedy와 SafetySuit는 둘 다 록 밴드와 관련이 있나요?",
+    "answer": "예",
+    "supporting_doc_ids": [
+      "Myles Kennedy",
+      "SafetySuit"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5a8adbf55542992d82986fab",
+    "question": "Hans Florian Zimmer는 Pacific Heights의 오리지널 음악 스코어를 작곡했는데, 1980년대 이래 그는 몇 편의 영화 음악을 작곡했나요?",
+    "answer": "150편이 넘는 영화",
+    "supporting_doc_ids": [
+      "Hans Zimmer",
+      "Pacific Heights (film)"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a8aee2c55429970aeb70338",
+    "question": "George Duran과 Ara Babajian은 둘 다 유명한 셰프인가요?",
+    "answer": "아니오",
+    "supporting_doc_ids": [
+      "Ara Babajian",
+      "George Duran"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5a8af56855429950cd6afc2f",
+    "question": "Auli'i Cravalho가 출연한 영화는 어떤 종류의 영화였나요?",
+    "answer": "3D 컴퓨터 애니메이션 뮤지컬 판타지 어드벤처 영화",
+    "supporting_doc_ids": [
+      "Auli'i Cravalho",
+      "Moana (2016 film)"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a8afa4d55429949d91db44c",
+    "question": "Not About Angels는 John Green의 어느 소설을 원작으로 한 영화에 사용되었나요?",
+    "answer": "The Fault in Our Stars",
+    "supporting_doc_ids": [
+      "Not About Angels",
+      "The Fault in Our Stars"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a8b1a925542997f31a41c6e",
+    "question": "The Deep Blue Sea에서 \"Freddie\" 역으로 알려진 배우는 어느 연극에서의 역할로 Laurence Olivier Award를 수상했나요?",
+    "answer": "Cymbeline",
+    "supporting_doc_ids": [
+      "The Deep Blue Sea (1955 film)",
+      "Tom Hiddleston"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a8b20b85542996c9b8d5fb5",
+    "question": "\"Denmark와 Vends와 Goths의 왕, Norway의 선출왕\"의 형은 누구였나요?",
+    "answer": "Denmark의 왕 John",
+    "supporting_doc_ids": [
+      "Battle of Hemmingstedt",
+      "Frederick I of Denmark"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a8b2dc055429950cd6afc62",
+    "question": "Michael Bean이 출연하고 Terry Gilliam이 감독한 영화는 몇 년에 만들어졌나요?",
+    "answer": "2009",
+    "supporting_doc_ids": [
+      "Michael Bean",
+      "The Imaginarium of Doctor Parnassus"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a8b4fcc55429949d91db541",
+    "question": "Ruth Vollmer는 New York City에 본사를 둔 어느 미국 럭셔리 주얼리 및 전문 소매업체의 쇼윈도 디스플레이를 디자인하는 일을 시작했나요?",
+    "answer": "Tiffany's",
+    "supporting_doc_ids": [
+      "Ruth Vollmer",
+      "Tiffany &amp; Co."
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a8ba59a554299240d9c2058",
+    "question": "The Duke Steps Out에 주연한 여배우는 몇 년에 가장 위대한 Hollywood 여성 스타 목록에서 10위로 선정되었나요?",
+    "answer": "1999",
+    "supporting_doc_ids": [
+      "Joan Crawford",
+      "The Duke Steps Out"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a8bd49d5542997f31a41dd7",
+    "question": "Shuster Award, Harvey Award, Eisner Award에 여러 차례 후보로 올랐고 Eisner Award를 수상한 만화책 창작자와 함께 일한, 미국의 만화가, 작가, 프로듀서, 애니메이터이자 성우는 누구인가요?",
+    "answer": "Matt Groening",
+    "supporting_doc_ids": [
+      "Ian Boothby",
+      "Matt Groening"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a8bd9c95542997f31a41de2",
+    "question": "John Clare의 전기 작가는 어느 대학에서 영문학을 가르치나요?",
+    "answer": "University of Oxford",
+    "supporting_doc_ids": [
+      "John Clare",
+      "Jonathan Bate"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a8be7735542997f31a41df2",
+    "question": "2004년에 Derrick Hamilton을 지명한 팀은 어느 컨퍼런스에 속해 있나요?",
+    "answer": "National Football Conference(NFC) 서부 지구",
+    "supporting_doc_ids": [
+      "Derrick Hamilton",
+      "San Francisco 49ers"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a8c4c5f554299585d9e3651",
+    "question": "Luisa Miller는 3막 오페라인데, Don Quichotte는 몇 막 오페라인가요?",
+    "answer": "5막",
+    "supporting_doc_ids": [
+      "Don Quichotte",
+      "Luisa Miller"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5a8d42c95542994ba4e3dc43",
+    "question": "Dr. Saleha Mahmood Abedin의 딸은 몇 년에 태어났나요?",
+    "answer": "1976",
+    "supporting_doc_ids": [
+      "Huma Abedin",
+      "Institute of Muslim Minority Affairs"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a8db788554299653c1aa145",
+    "question": "1954년에 태어났고 세 번째 정규 앨범이 Through His Eyes인 미국 여가수와 1985년에 히트 듀엣곡을 함께 부른 남성 가수는 누구인가요?",
+    "answer": "Phil Collins",
+    "supporting_doc_ids": [
+      "Marilyn Martin",
+      "Through His Eyes"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a8fa2955542992414482b11",
+    "question": "Tender Fictions와 Bougainville – Our Island Our Fight 중 Wayne Coles-Janess가 연출한 영화는 어느 것인가요?",
+    "answer": "Bougainville – Our Island Our Fight",
+    "supporting_doc_ids": [
+      "Bougainville – Our Island Our Fight",
+      "Tender Fictions"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5a8fb0be5542997ba9cb32ed",
+    "question": "Bill Cosby가 코미디 앨범 For Adults Only를 녹음한 호텔의 이전 이름은 무엇이었나요?",
+    "answer": "Las Vegas Hilton",
+    "supporting_doc_ids": [
+      "For Adults Only",
+      "Westgate Las Vegas Resort &amp; Casino"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a8fdd9c55429916514e73de",
+    "question": "앨범 \"Excuse My French\"에 게스트로 참여한 Ohio주 Cleveland 출신의 미국 래퍼이자 배우는 몇 년에 첫 믹스테이프를 발매했나요?",
+    "answer": "2006",
+    "supporting_doc_ids": [
+      "Excuse My French (album)",
+      "Machine Gun Kelly (rapper)"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5a90c8165542995651fb51ee",
+    "question": "Sean Heuston은 어떤 봉기에 참여했다가 Kilmainham Gaol에서 처형되었나요?",
+    "answer": "1916년 Easter Rising",
+    "supporting_doc_ids": [
+      "Kilmainham Gaol",
+      "Seán Heuston"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ab1e984554299340b525428",
+    "question": "Asante Traditional Buildings와 Gulangyu 중 어느 쪽이 더 큰가요?",
+    "answer": "Gulangyu",
+    "supporting_doc_ids": [
+      "Asante Traditional Buildings",
+      "Gulangyu"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5ab2c0de5542992953946870",
+    "question": "Wisoon Wichaya가 감독을 맡았던 2006 Asian Games 축구는 2006년 Doha, Qatar 개회식보다 며칠 앞서 시작되었나요?",
+    "answer": "14",
+    "supporting_doc_ids": [
+      "Football at the 2006 Asian Games",
+      "Wisoon Wichaya"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ab2fccb5542991669774176",
+    "question": "Detroit 테크노를 포함한 여러 음악 스타일이 담긴 앨범 Big Fish Theory를 발매한 래퍼는 누구인가?",
+    "answer": "Vince Staples",
+    "supporting_doc_ids": [
+      "Big Fish Theory",
+      "Detroit techno"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ab30336554299166977417c",
+    "question": "Saturday Night Live의 오리지널 출연진이었고 시트콤 Martin에서 Stan Winters 역을 연기한 미국 코미디언은 누구인가?",
+    "answer": "Garrett Morris",
+    "supporting_doc_ids": [
+      "Garrett Morris",
+      "Martin (TV series)"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ab3b42c5542992ade7c6e4f",
+    "question": "데뷔 앨범 제목이 1959년 Alfred Hitchcock 영화와 같은 음악가는 어느 도시 출신인가?",
+    "answer": "Chicago, IL",
+    "supporting_doc_ids": [
+      "North by Northwest",
+      "SoulStice"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ab4789e5542990594ba9c29",
+    "question": "2002년 인도 코미디 호러 영화 \"Makdee\"(영어로 \"Spider\")를 감독한 1965년생 감독은 누구인가?",
+    "answer": "Vishal Bhardwaj",
+    "supporting_doc_ids": [
+      "Makdee",
+      "Vishal Bhardwaj"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ab504865542991779162d52",
+    "question": "Prince William County의 현 의장은 몇 번째 임기를 수행하고 있는가?",
+    "answer": "네 번째 임기",
+    "supporting_doc_ids": [
+      "Corey Stewart (politician)",
+      "Prince William Board of County Supervisors"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ab53436554299637185c504",
+    "question": "2008년 5월 London의 Bloomsbury Theatre에서 라이브 공연을 녹화해 발매한 음악가이자 스탠드업 코미디언은 어디에서 태어났는가?",
+    "answer": "잉글랜드 Northampton",
+    "supporting_doc_ids": [
+      "So F**king Rock Live",
+      "Tim Minchin"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ab53ef1554299488d4d9920",
+    "question": "Rio Hondo Department는 Argentina의 어느 방위 지역에 있는가?",
+    "answer": "북부",
+    "supporting_doc_ids": [
+      "Río Hondo Department",
+      "Santiago del Estero Province"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ab572ff5542992aa134a31b",
+    "question": "Steve Cochran과 \"Bonanza\"에서 Sheriff Roy Coffee를 연기한 배우가 출연한 영화를 감독한 사람은 누구인가?",
+    "answer": "Louis King",
+    "supporting_doc_ids": [
+      "Ray Teal",
+      "The Lion and the Horse"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ab5ec0a5542997d4ad1f250",
+    "question": "2008년 초 기준으로 BJ's Wholesale Club은 대략 몇 개 지점에서 운영되고 있었는가?",
+    "answer": "650개 지점",
+    "supporting_doc_ids": [
+      "BJ's Wholesale Club",
+      "US Vision"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ab6c181554299110f219a5f",
+    "question": "미국 래퍼 Kendrick Lamar의 미국 \"Billboard\" Hot 100 첫 1위 싱글은 어느 앨범에 수록되었는가?",
+    "answer": "\"1989\"(2014)",
+    "supporting_doc_ids": [
+      "Bad Blood (Taylor Swift song)",
+      "Humble (song)"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ab6cce1554299710c8d1f67",
+    "question": "Hazina Towers가 건설 중인 도시의 이름은 어떤 구절에서 유래했는가?",
+    "answer": "Maasai어 구절",
+    "supporting_doc_ids": [
+      "Hazina Towers",
+      "Nairobi"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ab6ddb655429953192ad39e",
+    "question": "Roden Brothers는 1953년에 어느 캐나다 도시에 본사를 둔 그룹에 인수되었는가?",
+    "answer": "Montreal",
+    "supporting_doc_ids": [
+      "Birks Group",
+      "Roden Brothers"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ab6e07b55429954757d33a0",
+    "question": "영국 군주의 시종무관(Equerry) 중 Marchioness Camden과 결혼했던 사람은 누구인가?",
+    "answer": "Peter Wooldridge Townsend",
+    "supporting_doc_ids": [
+      "Peter Townsend (RAF officer)",
+      "Rosemary Pratt, Marchioness Camden"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ab7022f5542995eadef010e",
+    "question": "Jeff Rona와 Veeram이 공통으로 관련된 매체 유형은 무엇인가?",
+    "answer": "영화",
+    "supporting_doc_ids": [
+      "Jeff Rona",
+      "Veeram (2016 film)"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ab7867c5542992aa3b8c822",
+    "question": "Dies irae의 TV 애니메이션판은 어느 스튜디오가 애니메이션 제작을 맡았는가?",
+    "answer": "스튜디오 A.C.G.T",
+    "supporting_doc_ids": [
+      "Dies Irae (anime)",
+      "Dies irae (visual novel)"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ab7fbbb5542990e739ec7b0",
+    "question": "Bazhong과 Kaiyuan, Liaoning 중 어느 도시의 인구가 더 많은가?",
+    "answer": "Bazhong",
+    "supporting_doc_ids": [
+      "Bazhong",
+      "Kaiyuan, Liaoning"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5ab85c8d55429934fafe6d84",
+    "question": "Raphael Holzhauser가 선수로 뛰었던 Vienna의 오스트리아 축구 클럽의 이름은 무엇인가?",
+    "answer": "Austria Wien",
+    "supporting_doc_ids": [
+      "FK Austria Wien",
+      "Raphael Holzhauser"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ab89cc25542991b5579efc3",
+    "question": "Darryl Kubian의 \"O for a Muse of Fire\"는 어느 역사적 전투를 둘러싼 사건들을 바탕으로 하는가?",
+    "answer": "Battle of Agincourt(1415년)",
+    "supporting_doc_ids": [
+      "Darryl Kubian",
+      "Henry V (play)"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ab900045542991b5579f0c0",
+    "question": "\"Libuše\"의 미국 초연이 열린 콘서트 공연장은 어디에 위치해 있는가?",
+    "answer": "New York City의 Midtown Manhattan",
+    "supporting_doc_ids": [
+      "Carnegie Hall",
+      "Libuše (opera)"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ab96ecb5542996be20204e6",
+    "question": "2016년 인구조사에서 Queens와 Staten Island 중 어느 곳의 인구가 더 많았는가?",
+    "answer": "Queens",
+    "supporting_doc_ids": [
+      "Queens",
+      "Staten Island"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5aba926f55429901930fa83e",
+    "question": "Richie Ginther를 팀 동료로 두었던 Formula One 세계 챔피언은 누구인가?",
+    "answer": "Graham Hill",
+    "supporting_doc_ids": [
+      "1962 Italian Grand Prix",
+      "Graham Hill"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5abace6b5542996cc5e49e99",
+    "question": "아일랜드의 인쇄 매체 저널리스트 Arthur Quinlan이 유일하게 인터뷰한 쿠바 혁명의 주요 인물은 누구인가?",
+    "answer": "Che Guevara",
+    "supporting_doc_ids": [
+      "Arthur Quinlan",
+      "Che Guevara"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5abad70d5542996606241631",
+    "question": "Dan Smith의 곡은 2013년 미국 \"Billboard\" Hot 100 차트에서 몇 위까지 올랐는가?",
+    "answer": "5위",
+    "supporting_doc_ids": [
+      "Dan Smith (singer)",
+      "Pompeii (song)"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5abae1725542996cc5e49ece",
+    "question": "기독교의 영향을 일부 받은 아프리카 전통 종교에서 크리올화된 형태로 발견되는 언어는 무엇인가?",
+    "answer": "Kongo",
+    "supporting_doc_ids": [
+      "Afro-American religion",
+      "Kongo language"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5abb8ebe5542993f40c73b2d",
+    "question": "Claudia Albertario가 출연한 영국발 댄스 경연 텔레비전 시리즈 프랜차이즈는 무엇인가?",
+    "answer": "Dancing on Ice",
+    "supporting_doc_ids": [
+      "Claudia Albertario",
+      "Dancing on Ice around the world"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5abc36cc55429959677d6a50",
+    "question": "Life 잡지와 Strictly Slots 잡지는 둘 다 1998년에 월간으로 발행되었는가?",
+    "answer": "예",
+    "supporting_doc_ids": [
+      "Life (magazine)",
+      "Strictly Slots"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5abc7bf5554299114383a129",
+    "question": "The Goldeneye와 Monkey Gland 중 어느 칵테일이 더 많은 재료를 필요로 하는가?",
+    "answer": "Monkey Gland",
+    "supporting_doc_ids": [
+      "Monkey Gland",
+      "The Goldeneye"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5abd2af955429933744ab74b",
+    "question": "배우 Irene Jacob이 Stuart Baird가 감독한 미국 액션 범죄 스릴러 영화 이전에 완성한 영화는 무엇인가?",
+    "answer": "Beyond the Clouds",
+    "supporting_doc_ids": [
+      "Irène Jacob",
+      "U.S. Marshals (film)"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5abd83775542993062266cb7",
+    "question": "잉글랜드의 오페라 테너가 \"Walking in the Air\"를 부른 1982년 애니메이션 영화는 무엇인가?",
+    "answer": "The Snowman",
+    "supporting_doc_ids": [
+      "Peter Auty",
+      "Walking in the Air"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5abdc0ad55429933744ab81b",
+    "question": "Goldfinger와 The Fray 중 어느 밴드가 먼저 결성되었는가?",
+    "answer": "Goldfinger",
+    "supporting_doc_ids": [
+      "Goldfinger (band)",
+      "The Fray"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5abdf72055429976d4830a37",
+    "question": "Revival of 1800은 일련의 복음주의 기독교 집회였다. Francis Asbury는 몇 월에 이 부흥 집회에 참석하기 시작했는가?",
+    "answer": "6월",
+    "supporting_doc_ids": [
+      "Francis Asbury",
+      "Revival of 1800"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5abe044d5542991f661060a7",
+    "question": "Bolling–Gatewood House에 박물관이 있는 여성이 창립을 도운 협회는 무엇인가?",
+    "answer": "NAACP",
+    "supporting_doc_ids": [
+      "Bolling–Gatewood House",
+      "Ida B. Wells"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5abe54585542991f66106148",
+    "question": "암살당했으며 Worthy Stevens Streator가 장례식 운구자 중 한 명이었던 대통령은 누구인가?",
+    "answer": "James Abram Garfield",
+    "supporting_doc_ids": [
+      "James A. Garfield",
+      "Worthy S. Streator"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5abeb0da5542997ec76fd34b",
+    "question": "Monkey Kingdom과 Anaganaga O Dheerudu는 둘 다 Disney와 관련이 있었는가?",
+    "answer": "예",
+    "supporting_doc_ids": [
+      "Anaganaga O Dheerudu",
+      "Monkey Kingdom"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5abee41a5542993fe9a41d79",
+    "question": "Australian Street Stock Championship이 치러지는, 점토 또는 흙으로 포장된 타원형 트랙에서 벌어지는 자동차 경주 유형은 무엇인가?",
+    "answer": "더트 트랙 레이싱",
+    "supporting_doc_ids": [
+      "Australian Street Stock Championship",
+      "Dirt track racing"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ac14d0c5542991316484ae2",
+    "question": "Kelly Reichardt와 Jacques Tourneur 중 더 많은 영화사와 일한 사람은 누구인가?",
+    "answer": "Jacques Tourneur",
+    "supporting_doc_ids": [
+      "Jacques Tourneur",
+      "Kelly Reichardt"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5ac164da55429964131be1bf",
+    "question": "Linhai와 Gongqingcheng은 둘 다 중국에 있는 어떤 종류의 도시인가?",
+    "answer": "현급시",
+    "supporting_doc_ids": [
+      "Gongqingcheng",
+      "Linhai"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5ac1b8ee5542994d76dccedc",
+    "question": "Lev Yilmaz와 Pamela B. Green 중 애니메이션으로 알려진 영화 제작자는 누구인가?",
+    "answer": "Levni Yilmaz",
+    "supporting_doc_ids": [
+      "Lev Yilmaz",
+      "Pamela B. Green"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5ac258cc554299636651998e",
+    "question": "Ray Roughler Jones는 잡지 Roughler를 혼자 힘으로 만들었는데, 이 잡지에 기고한 스웨덴 싱어송라이터는 누구인가?",
+    "answer": "Neneh Cherry",
+    "supporting_doc_ids": [
+      "Neneh Cherry",
+      "Roughler"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ac2a399554299218029dada",
+    "question": "Atari의 BASIC을 개발한 것으로 유명한 회사가 만든 카트리지 기반 개발 시스템을 프로그래밍한 사람은 누구인가?",
+    "answer": "Kathleen O'Brien",
+    "supporting_doc_ids": [
+      "Atari Assembler Editor",
+      "Shepardson Microsystems"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ac3165c5542995ef918c10a",
+    "question": "2002년의 18th Independent Spirit Awards 시상식을 진행한 미국 영화감독은 누구인가?",
+    "answer": "John Waters",
+    "supporting_doc_ids": [
+      "18th Independent Spirit Awards",
+      "John Waters"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ac3a47f554299391541386d",
+    "question": "Dunstan 선거구에 포함되는, City of Norwood Payneham St Peters에 속한 Adelaide의 교외 지역은 어디인가?",
+    "answer": "College Park",
+    "supporting_doc_ids": [
+      "College Park, South Australia",
+      "Electoral district of Dunstan"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ac3d667554299076e296ca5",
+    "question": "Appenzeller Sennenhund와 Drentse Patrijshond 중 스위스에 기반을 둔 개는 무엇인가?",
+    "answer": "Appenzeller Sennenhund",
+    "supporting_doc_ids": [
+      "Appenzeller Sennenhund",
+      "Drentse Patrijshond"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5adbcd475542996e68525240",
+    "question": "\"American Pie\"로 가장 잘 알려진 싱어송라이터의 매니저는 몇 년에 사망했는가?",
+    "answer": "2005",
+    "supporting_doc_ids": [
+      "Don McLean",
+      "Harold Leventhal"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5adc3d7455429944faac248a",
+    "question": "Marissa Kurtimah가 태어난 나라를 떠나게 만든 사건은 언제 시작되었는가?",
+    "answer": "1991",
+    "supporting_doc_ids": [
+      "Marissa Kurtimah",
+      "Sierra Leone Civil War"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5adc83c65542994d58a2f623",
+    "question": "Philip Kraft가 강의한 스위스 대학교에는 몇 명의 학생이 다니는가?",
+    "answer": "26,000명",
+    "supporting_doc_ids": [
+      "Philip Kraft",
+      "University of Zurich"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5adc8cb45542994d58a2f651",
+    "question": "2002–03 Olympique de Marseille 시즌에서 가장 찬사를 받은 선수의 국적은 무엇인가?",
+    "answer": "벨기에",
+    "supporting_doc_ids": [
+      "2002–03 Olympique de Marseille season",
+      "Daniel Van Buyten"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5adca8215542994ed6169bbc",
+    "question": "\"The Infestation Hypothesis\"에서 Priya와의 장거리 연애를 이어가려 애쓰는 미국 배우는 누구인가?",
+    "answer": "John Mark Galecki",
+    "supporting_doc_ids": [
+      "Johnny Galecki",
+      "The Infestation Hypothesis"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5adcd9fe5542990d50227d46",
+    "question": "Dieffenbachia와 Carlina는 둘 다 어떤 식물 그룹에 속하는가?",
+    "answer": "꽃식물",
+    "supporting_doc_ids": [
+      "Carlina",
+      "Dieffenbachia"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5adcf83855429947343537e1",
+    "question": "Katsuaki Susa 같은 선수들이 출전한 2012년 올림픽 종목은 London의 어디에서 열렸는가?",
+    "answer": "ExCeL Exhibition Centre",
+    "supporting_doc_ids": [
+      "Boxing at the 2012 Summer Olympics",
+      "Katsuaki Susa"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5adcfc135542990d50227d87",
+    "question": "The Legendary A&M Sessions에는 어떤 밴드와 함께 음악 활동을 했던 가수의 다섯 곡이 수록되어 있는가?",
+    "answer": "the Magic Band",
+    "supporting_doc_ids": [
+      "Captain Beefheart",
+      "The Legendary A&amp;M Sessions"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5add596f5542990dbb2f7e4d",
+    "question": "Grown-Ups에 출연한 배우는 \"'Allo 'Allo!\"에서 어떤 역할로 가장 잘 알려져 있는가?",
+    "answer": "Captain Hans Geering",
+    "supporting_doc_ids": [
+      "Grown-Ups",
+      "Sam Kelly"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5add67555542992ae4cec54e",
+    "question": "Battle of Peleliu와 Battle of Belleau Wood 중 어느 전투가 먼저 일어났는가?",
+    "answer": "Battle of Belleau Wood",
+    "supporting_doc_ids": [
+      "Battle of Belleau Wood",
+      "Battle of Peleliu"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5add695a5542992ae4cec557",
+    "question": "2013년 9월 PRMD Music을 통해 발매된 앨범의 한 곡에서 보컬을 맡은 블루그래스 가수는 누구인가?",
+    "answer": "Dan Tyminski",
+    "supporting_doc_ids": [
+      "Hey Brother",
+      "True (Avicii album)"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5addd41b5542990dbb2f7e94",
+    "question": "책 An Inconvenient Truth의 저자는 United States 정부에서 어떤 직책으로 일했는가?",
+    "answer": "부통령",
+    "supporting_doc_ids": [
+      "Al Gore",
+      "An Inconvenient Truth (book)"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ade063d5542995b365fabcd",
+    "question": "New England Revolution에서 레프트백으로 뛰는 Donnie Smith가 속한, 22개 팀으로 구성된 리그는 무엇인가?",
+    "answer": "Major League Soccer",
+    "supporting_doc_ids": [
+      "Donnie Smith",
+      "Major League Soccer"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ade063d5542997dc7907129",
+    "question": "미국 Ohio주 Dayton의 Historic Inner East 동네에 속한 Huffman Historic District를 형성한 사람의 직업은 무엇이었는가?",
+    "answer": "부유한 사업가",
+    "supporting_doc_ids": [
+      "Historic Inner East, Dayton, Ohio",
+      "Huffman Historic District"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ade66e1554299728e26c713",
+    "question": "José Gonzalo Rodríguez Gacha를 비롯한 Medellín Cartel의 지도자들은 어느 시기에 Bolivia, Colombia, 중앙아메리카, Peru, United States, Canada, 유럽에서 활동했는가?",
+    "answer": "1970년대와 1980년대",
+    "supporting_doc_ids": [
+      "José Gonzalo Rodríguez Gacha",
+      "Medellín Cartel"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ade82ba5542992fa25da7a3",
+    "question": "Catasetum과 Origanum은 같은 과(family)에 속하는가?",
+    "answer": "아니오",
+    "supporting_doc_ids": [
+      "Catasetum",
+      "Origanum"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5adf24155542992d7e9f92af",
+    "question": "1970년 영화 Patton에서 Richard Münch가 연기한 독일 장군은 제2차 세계대전 중 어떤 기관에서 복무했는가?",
+    "answer": "Oberkommando der Wehrmacht",
+    "supporting_doc_ids": [
+      "Alfred Jodl",
+      "Richard Münch (actor)"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5adf715b5542992d7e9f9354",
+    "question": "현재 Minister for Defence Industry는 Australian House of Representatives의 어느 선거구 의원인가?",
+    "answer": "Sturt",
+    "supporting_doc_ids": [
+      "Christopher Pyne",
+      "Minister for Defence Industry"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5adf75e35542993344016c98",
+    "question": "1974년 California주 Culver City에서 일어났다고 주장되는 심령 현상을 바탕으로 Sidney J. Furie가 감독한 미국 공포 영화는 무엇인가?",
+    "answer": "The Entity",
+    "supporting_doc_ids": [
+      "Doris Bither case",
+      "The Entity"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5adface25542995ec70e906c",
+    "question": "Killing You는 리드 보컬리스트 Danny Worsnop, 기타리스트 Ben Bruce와 Cameron Liddell, 드러머 James Cassells, 그리고 어떤 베이시스트로 구성된 밴드의 곡인가?",
+    "answer": "Sam Bettley",
+    "supporting_doc_ids": [
+      "Asking Alexandria",
+      "Killing You"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5adfb4b8554299603e418381",
+    "question": "Káťa Kabanová와 Der ferne Klang의 공통점은 무엇인가?",
+    "answer": "오페라",
+    "supporting_doc_ids": [
+      "Der ferne Klang",
+      "Káťa Kabanová"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5adfc06d55429906c02daa2a",
+    "question": "Boston Red Sox가 연고로 하는 도시에 있는, United States 북동부 최대의 선적 시설 이름은 무엇인가?",
+    "answer": "Port of Boston",
+    "supporting_doc_ids": [
+      "Boston Harbor",
+      "Congress Street Grounds"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae005b555429942ec259bec",
+    "question": "Lourenço Mutarelli가 참여한 영화 \"Nina\"의 원작 소설은 몇 년에 처음 발표되었는가?",
+    "answer": "1866년",
+    "supporting_doc_ids": [
+      "Crime and Punishment",
+      "Lourenço Mutarelli"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae00de055429906c02daab5",
+    "question": "Morgan Paull이 Dave Holden 역을 연기한 1982년 영화는 어떤 작가의 소설을 느슨하게 각색한 것인가?",
+    "answer": "Philip K. Dick",
+    "supporting_doc_ids": [
+      "Blade Runner",
+      "Morgan Paull"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae09d6155429945ae9593d4",
+    "question": "Lee Sung-jae가 출연한 영화 Barking Dogs Never Bite는 어떤 영화 장르인가?",
+    "answer": "코미디 드라마",
+    "supporting_doc_ids": [
+      "Barking Dogs Never Bite",
+      "Lee Sung-jae"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae0b0ab55429945ae959423",
+    "question": "2000–01 A.S. Roma 시즌에는 여러 중요한 영입이 있었는데, 그중 한 선수를 Javier Zanetti는 어떤 선수라고 언급했는가?",
+    "answer": "자신이 함께 뛰어본 \"가장 강인한 선수\"",
+    "supporting_doc_ids": [
+      "2000–01 A.S. Roma season",
+      "Walter Samuel"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae10df355429920d52342ac",
+    "question": "Australia's Got Talent의 진행자는 어디에서 태어났는가?",
+    "answer": "Victoria주 Warrnambool",
+    "supporting_doc_ids": [
+      "Australia's Got Talent (season 8)",
+      "Dave Hughes"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae1a8c05542997f29b3c0ec",
+    "question": "California의 Disneyland 파크는 어느 도시에 위치해 있는가?",
+    "answer": "Anaheim",
+    "supporting_doc_ids": [
+      "Liberty Square (Magic Kingdom)",
+      "Mark Twain Riverboat"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae212c9554299495565d9de",
+    "question": "Sir John Wedderburn과 Charles Edward Stuart가 참여했고 Battle of Culloden에서의 패배로 끝난 반란은 무엇인가?",
+    "answer": "1745년 Jacobite 봉기",
+    "supporting_doc_ids": [
+      "Charles Edward Stuart",
+      "Sir John Wedderburn, 5th Baronet of Blackness"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae2295c554299495565da13",
+    "question": "2012년 Missouri 법무장관 선거에서 패배한 변호사이자 CNN 시사평론가는 누구인가?",
+    "answer": "Edward Robert Martin Jr.",
+    "supporting_doc_ids": [
+      "Ed Martin (Missouri politician)",
+      "Missouri attorney general election, 2012"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae2b83c5542992decbdcd7f",
+    "question": "1930년대에 Robert E. Howard가 글을 기고한 픽션 잡지는 전형적으로 몇 페이지 분량이었는가?",
+    "answer": "128페이지",
+    "supporting_doc_ids": [
+      "Conan the Barbarian (1982 film)",
+      "Pulp magazine"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae2c509554299492dc91c68",
+    "question": "Chick-fil-A의 창업자는 어떤 상을 받았는가?",
+    "answer": "Call to Service Award",
+    "supporting_doc_ids": [
+      "President's Volunteer Service Award",
+      "S. Truett Cathy"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae31d5a5542990afbd1e0b1",
+    "question": "Lilian Sukis가 출연했던 음악·연극 축제가 열리는 도시에서 태어난 유명 작곡가는 누구인가?",
+    "answer": "Wolfgang Amadeus Mozart",
+    "supporting_doc_ids": [
+      "Lilian Sukis",
+      "Salzburg Festival"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae320f855429928c4239620",
+    "question": "1917년 Pittsburgh Panthers 풋볼 팀의 코치는 몇 년에 College Football Hall of Fame에 헌액되었는가?",
+    "answer": "1951년",
+    "supporting_doc_ids": [
+      "1917 Pittsburgh Panthers football team",
+      "Pop Warner"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae326e95542990afbd1e0b6",
+    "question": "Dan Frawley가 뛰었던 American Hockey League는 어디에 기반을 두고 있는가?",
+    "answer": "미국과 캐나다",
+    "supporting_doc_ids": [
+      "American Hockey League",
+      "Dan Frawley (ice hockey)"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae3376455429928c4239688",
+    "question": "1972년에 무패를 기록한 어떤 NFL 팀의 코칭스태프에 2004년 Florida Atlantic Owls 풋볼 팀의 코치가 참여했는가?",
+    "answer": "Miami Dolphins",
+    "supporting_doc_ids": [
+      "2004 Florida Atlantic Owls football team",
+      "Howard Schnellenberger"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae37ec25542990afbd1e178",
+    "question": "1876년에 결성되었고 Dael Jonathan Fry가 선수로 뛰고 있는 축구 클럽은 어디인가?",
+    "answer": "Middlesbrough",
+    "supporting_doc_ids": [
+      "Dael Fry",
+      "Middlesbrough F.C."
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae3b1ba5542992f92d82343",
+    "question": "2014년 NBA 드래프트에서 Philadelphia 76ers가 3순위로 지명한 선수는 드래프트 전에 어느 대학교를 다녔는가?",
+    "answer": "University of Kansas",
+    "supporting_doc_ids": [
+      "2015–16 Philadelphia 76ers season",
+      "Joel Embiid"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae414d855429970de88d8ec",
+    "question": "Reuven Niemeijer가 뛰고 있는 축구 클럽은 몇 년에 창단되었는가?",
+    "answer": "1903년",
+    "supporting_doc_ids": [
+      "Heracles Almelo",
+      "Reuven Niemeijer"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae49f2c5542995ad6573dc1",
+    "question": "Radio On: A Listener's Diary는 영화 \"The Incredibles\"에서 어떤 캐릭터의 목소리를 맡은 작가의 첫 번째 책인가?",
+    "answer": "Violet",
+    "supporting_doc_ids": [
+      "Radio On: A Listener's Diary",
+      "Sarah Vowell"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae4ec1e5542990ba0bbb19b",
+    "question": "The Bears and I와 Oceans 중 1974년 7월 31일 Buena Vista Distribution에 의해 개봉된 영화는 무엇인가?",
+    "answer": "The Bears and I",
+    "supporting_doc_ids": [
+      "Oceans (film)",
+      "The Bears and I"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5ae531ee5542990ba0bbb1ff",
+    "question": "Tommy's Honour에 출연한 배우가 성공을 거둔 2016년 BBC 미니시리즈는 무엇인가?",
+    "answer": "War & Peace",
+    "supporting_doc_ids": [
+      "Jack Lowden",
+      "Tommy's Honour"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae534bb5542990ba0bbb21d",
+    "question": "Liberty와 MIT Technology Review 중 발행 부수가 20만 부가 넘는 잡지는 무엇인가?",
+    "answer": "Liberty",
+    "supporting_doc_ids": [
+      "Liberty (Adventist magazine)",
+      "MIT Technology Review"
+    ],
+    "difficulty": "hard",
+    "type": "comparison"
+  },
+  {
+    "id": "5ae5b99a5542993aec5ec1ce",
+    "question": "Soil과 Drowning Pool 중 어느 미국 록 밴드가 먼저 결성되었는가?",
+    "answer": "Drowning Pool",
+    "supporting_doc_ids": [
+      "Drowning Pool",
+      "Soil (American band)"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae5e62455429929b0807a07",
+    "question": "Giovanna d'Arco는 어느 나라 국적의 작곡가가 만든 오페라인가?",
+    "answer": "이탈리아",
+    "supporting_doc_ids": [
+      "Giovanna d'Arco",
+      "Giuseppe Verdi"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae5e852554299546bf82fb8",
+    "question": "Goldilocks and the Three Bares는 몇 세기 동화와는 전혀 관련이 없는 영화였는가?",
+    "answer": "19세기",
+    "supporting_doc_ids": [
+      "Goldilocks and the Three Bares",
+      "Goldilocks and the Three Bears"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae5f82a554299546bf82feb",
+    "question": "Andrea Roth가 출연한 것으로 알려진 2009년 미국 가택 침입 호러 영화의 각본은 누가 썼는가?",
+    "answer": "Marcus Dunstan",
+    "supporting_doc_ids": [
+      "Andrea Roth",
+      "The Collector (2009 film)"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae603ba5542996de7b71af4",
+    "question": "Randy Travis, Blake Shelton, Keith Whitley 등 여러 컨트리 아티스트를 위해 싱글을 작곡했으며, \"Always & Forever\" 앨범의 곡을 써서 세 번째 1위 싱글을 만들어낸 싱어송라이터는 누구인가?",
+    "answer": "Paul Overstreet",
+    "supporting_doc_ids": [
+      "Forever and Ever, Amen",
+      "Paul Overstreet"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae608f2554299546bf83026",
+    "question": "Hamburg Mountains가 속해 있는 북아메리카 동부의 산악 시스템은 무엇인가?",
+    "answer": "Appalachian Mountains",
+    "supporting_doc_ids": [
+      "Appalachian Mountains",
+      "Hamburg Mountains (New Jersey)"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae6316d5542996de7b71b87",
+    "question": "FC Barcelona와 계약했던 선수 중 Timberwolves에서 뛰던 시절 신인상 후보로 경쟁했던 선수는 누구인가?",
+    "answer": "Ricard Rubio i Vives",
+    "supporting_doc_ids": [
+      "2011–12 Minnesota Timberwolves season",
+      "Ricky Rubio"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae6dd745542996d980e7ca0",
+    "question": "Rudolf Sieczyński의 노래 \"Wien, du Stadt meiner Träume\"가 사용된 영화의 원작이 된 중편소설은 무엇인가?",
+    "answer": "Traumnovelle",
+    "supporting_doc_ids": [
+      "Eyes Wide Shut",
+      "Rudolf Sieczyński"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae7281c5542991e8301cb69",
+    "question": "The Simpsons 일곱 번째 시즌의 네 번째 에피소드는 어떤 주제를 담고 있는가?",
+    "answer": "영적인",
+    "supporting_doc_ids": [
+      "Bart Sells His Soul",
+      "Religion in The Simpsons"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae72b96554299572ea5474e",
+    "question": "Risingson은 Massive Attack의 어떤 앨범의 첫 싱글인가? 이 앨범은 그룹과 함께 Neil Davidge가 프로듀싱한 첫 앨범이다.",
+    "answer": "Mezzanine",
+    "supporting_doc_ids": [
+      "Mezzanine (album)",
+      "Risingson"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae73d235542991e8301cc29",
+    "question": "Kevin Loader와 Roger Michell이 공동 소유한 어떤 제작사가 My Cousin Rachel을 제작했는가?",
+    "answer": "Free Range Films",
+    "supporting_doc_ids": [
+      "Kevin Loader",
+      "My Cousin Rachel (2017 film)"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae7e8f55542994a481bbe06",
+    "question": "영국의 저널리스트이자 소설가인 Ian Fleming이 1952년에 창조한 가상의 MI6 요원은 누구인가?",
+    "answer": "Commander James Bond RN",
+    "supporting_doc_ids": [
+      "James Bond filmography",
+      "Octopussy"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae7f56e5542993210983fd1",
+    "question": "Rupert Grint가 세 주인공 중 한 명을 연기한 시리즈의 작가는 누구인가?",
+    "answer": "J. K. Rowling",
+    "supporting_doc_ids": [
+      "Ron Weasley",
+      "Rupert Grint"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  },
+  {
+    "id": "5ae81b2755429952e35eaa1e",
+    "question": "어느 쿠바 대통령이 Mary Tarrero-Serrano의 남편을 축출했는가?",
+    "answer": "Fulgencio Batista y Zaldívar",
+    "supporting_doc_ids": [
+      "Fulgencio Batista",
+      "Mary Tarrero-Serrano"
+    ],
+    "difficulty": "hard",
+    "type": "bridge"
+  }
+]
