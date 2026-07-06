@@ -1,0 +1,49 @@
+# chatbot_lab — RAG 4단계 진화 비교 실험실
+
+같은 질문에 대해 4가지 아키텍처(Plain → Basic RAG → LangChain RAG → LangGraph RAG)의 챗봇이 어떻게 다르게 답하는지 직접 비교하는 학습 프로젝트입니다. 상세 배경: `docs/idea.md`, 계획 문서: `_bmad-output/planning-artifacts/`.
+
+## 실행 준비 (최초 1회)
+
+### 1. Ollama 설치와 모델 내려받기
+
+```bash
+brew install ollama            # 설치 (이미 설치되어 있으면 생략)
+ollama serve &                 # 서버 실행 (앱으로 설치했다면 자동 실행됨)
+ollama pull llama3.1:8b        # 챗봇용 LLM (약 5GB)
+ollama pull bge-m3             # 검색용 임베딩 모델 (약 1.2GB)
+```
+
+### 2. uv 설치와 파이썬 의존성 설치
+
+```bash
+brew install uv                # 설치 (이미 설치되어 있으면 생략)
+uv sync                        # Python 3.13 + 모든 라이브러리 자동 설치 (버전 핀: pyproject.toml)
+```
+
+### 3. 환경설정 파일 만들기
+
+```bash
+cp .env.example .env           # 그다음 .env 를 열어 값 입력
+```
+
+- `OLLAMA_HOST` — 기본값 그대로 두면 됩니다.
+- `SUPABASE_URL` / `SUPABASE_KEY` — Supabase 프로젝트가 필요합니다 (수작업 단계). **Story 1.4 진행 시 생성 방법을 안내**하므로 그 전까지 비워둬도 됩니다.
+
+### 4. 설정 확인
+
+```bash
+uv run python -m shared.config.check_env
+```
+
+## 폴더 구조
+
+```
+plain-chatbot/           1단계: LLM 지식만으로 응답
+basic-rag-chatbot/       2단계: 벡터 검색 1회 → 응답
+langchain-rag-chatbot/   3단계: 체인 + 하위질문 분해
+langgraph-rag-chatbot/   4단계: 판단·재검색 루프 (핵심 비교 포인트)
+shared/                  공용 코어: 설정·봉투 스키마·데이터·DB·인덱싱·평가
+comparison-ui/           4개 챗봇 동시 비교 화면 (Next.js — Story 4.1에서 초기화)
+```
+
+기술 규칙(포트, 응답 봉투, 공정성 원칙 등)은 `_bmad-output/planning-artifacts/architecture/.../ARCHITECTURE-SPINE.md` 참조.
