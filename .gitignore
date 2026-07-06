@@ -42,3 +42,5 @@ Thumbs.db
 .idea/
 .vscode/
 *.log
+shared/eval/results/*
+!shared/eval/results/.gitkeep

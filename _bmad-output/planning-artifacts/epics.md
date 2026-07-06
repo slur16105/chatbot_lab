@@ -319,7 +319,7 @@ So that "어느 단계부터 멀티홉이 풀리는가"를 눈으로 확인하�
 **When** 리포트 스크립트를 실행하면
 **Then** `report-{run_id}.md`에 4개 지표(정답률, recall@k, 응답 시간, 토큰)의 단계별 비교 표가 생성된다 (FR-14)
 **And** 멀티홉 정답률 그래프 이미지(단계별 막대)가 생성·포함된다 (PRD 목표 2·성공 지표)
-**And** difficulty별(easy/medium/hard) 정답률 분해가 포함된다
+**And** 질문 유형별(bridge/comparison) 정답률 분해가 포함된다 (수정 2026-07-06: 본 서브셋 difficulty는 전부 hard로 확인되어(Story 1.2) difficulty 분해는 무의미 — Epic 2 회고 결정)
 **And** NFR-5(모델 한국어 제약)가 리포트 해석 주석으로 명시된다
 
 ## Epic 4: 비교 UI
