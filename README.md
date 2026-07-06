@@ -27,7 +27,7 @@ cp .env.example .env           # 그다음 .env 를 열어 값 입력
 ```
 
 - `OLLAMA_HOST` — 기본값 그대로 두면 됩니다.
-- `SUPABASE_URL` / `SUPABASE_KEY` — Supabase 프로젝트가 필요합니다 (수작업 단계). **Story 1.4 진행 시 생성 방법을 안내**하므로 그 전까지 비워둬도 됩니다.
+- `SUPABASE_URL` / `SUPABASE_KEY` — Supabase 프로젝트가 필요합니다. 프로젝트를 만든 뒤 Project Settings → API에서 URL과 키를 복사해 넣으세요. `SUPABASE_KEY`는 서버 전용 시크릿 키(`sb_secret_...`)를 씁니다(인덱싱이 쓰기 권한을 필요로 함). 아래 "인덱싱" 절차 참고.
 
 ### 4. 설정 확인
 
@@ -54,6 +54,33 @@ uv run python -m shared.data_prep.extract_hotpotqa
 - 검증: `uv run python -m shared.data_prep.validate_translation` — answer-span(정답⊂근거 문서 번역본) 190건 검사 + 예/아니오 10건 면제, id·스키마·번역 누락·샘플 무결성 포함 전 항목 통과.
 - 재번역이 필요하면 배치 절차는 Story 1.3 문서(_bmad-output/implementation-artifacts/1-3-korean-translation-validation.md) 참조.
 - 라이선스: HotpotQA는 **CC BY-SA 4.0** — 이 저장소의 서브셋·번역본도 동일 조건으로 공유됩니다.
+
+## 인덱싱 (벡터 창고 적재)
+
+번역된 문단 1,996건을 `bge-m3`로 1024차원 벡터로 만들어 Supabase에 적재합니다. RAG 챗봇 3종(2·3·4단계)이 **모두 이 하나의 창고**를 검색해 공정하게 비교합니다.
+
+```bash
+# 1) 스키마 생성 (최초 1회) — Supabase SQL Editor에 shared/db/schema.sql 내용을 붙여넣고 Run
+#    (documents 테이블 + match_documents 함수 + pgvector 확장. 모두 재실행 안전.)
+
+# 2) 임베딩 감 잡기 (선택, 학습용) — 문장 1개가 벡터로 바뀌는 모습·유사도 비교를 눈으로 확인
+uv run python -m shared.indexing.embedding_demo
+
+# 3) 문서 적재
+uv run python -m shared.indexing.index_documents            # 증분: 빠진 문서만 채움 (기본)
+uv run python -m shared.indexing.index_documents --rebuild  # 전체 재구축: 싹 지우고 다시
+
+# 4) 스모크 테스트 — 한국어 질의로 관련 문단이 상위 4개 반환되는지 확인
+uv run python -m shared.indexing.smoke_test
+```
+
+- **유일한 쓰기 경로**: 창고에 쓰는 건 `index_documents.py`뿐입니다(AD-3). 프레임워크가 자체 테이블을 만들게 두지 않습니다.
+- **멱등**: 재실행해도 중복 삽입되지 않습니다. 증분 모드는 이미 있는 `doc_id`를 건너뛰고, 삽입은 `doc_id` 유일 제약에 대한 upsert입니다.
+- **재번역했다면 `--rebuild`**: 증분 모드는 이미 있는 `doc_id`의 *내용 변경*(재번역 등)은 갱신하지 않고 건너뜁니다. 문단 내용을 바꿨다면 `--rebuild`로 다시 적재하세요(전량 재임베딩 후, 소스에 없어진 문서는 고아행으로 자동 삭제 — 삭제를 먼저 하지 않아 도중 실패해도 창고가 비지 않습니다).
+- **스키마 불변식**: 임베딩 차원 1024(bge-m3), 코사인 거리(`<=>`), metadata 키 `{doc_id, title}` 고정, HNSW 인덱스는 이 규모(1,996건)에선 생략(AD-3 Deferred). 문서 식별자는 내부 bigint id가 아니라 `metadata.doc_id`입니다.
+- **RLS 참고 (현재·향후 구조에선 조치 불필요 — 기록용)**: `documents` 테이블은 Row Level Security(행 단위 접근 문지기)를 켜지 않았습니다. 이 프로젝트는 **브라우저 → 챗봇 서버 → 창고** 구조라, 창고를 읽는 주체는 항상 서버 전용 시크릿 키(`sb_secret_...`)를 쥔 우리 서버입니다. 시크릿 키는 RLS를 우회하는 마스터키이고 바깥(브라우저)으로 나가지 않으므로 **RLS 없이도 안전**합니다.
+  - **그냥 켜지 마세요 (함정)**: RLS를 켜면서 접근 정책을 하나도 안 만들면 *모든 접근이 차단*되어 인덱싱·검색이 전부 멈춥니다. Supabase advisor가 띄우는 "RLS disabled" 경고만 보고 덜컥 켜면 오히려 앱이 고장납니다.
+  - **켜야 하는 유일한 경우 (현재 계획엔 없음)**: 훗날 챗봇 서버를 거치지 않고 **브라우저가 공개(anon) 키로 Supabase를 직접** 읽도록 설계를 바꾼다면, 그땐 공개 키가 노출되므로 반드시 RLS를 켜고 "읽기만 허용" 같은 정책을 함께 붙여야 합니다.
 
 ## 폴더 구조
 

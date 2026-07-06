@@ -52,7 +52,7 @@ development_status:
   1-1-project-foundation-setup: done
   1-2-hotpotqa-subset-extraction: done
   1-3-korean-translation-validation: done
-  1-4-supabase-indexing: backlog
+  1-4-supabase-indexing: done
   epic-1-retrospective: optional
   epic-2: backlog
   2-1-plain-chatbot: backlog
