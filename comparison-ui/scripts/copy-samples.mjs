@@ -18,11 +18,14 @@ const grab = (name) => {
   const m = exp.match(new RegExp(`^${name}\\s*=\\s*["']?([^"'#\\n]+)["']?`, "m"));
   return m ? m[1].trim() : "?";
 };
+const docsPath = join(here, "../../shared/data/docs_ko.json");
+const docCount = existsSync(docsPath) ? JSON.parse(readFileSync(docsPath, "utf-8")).length : 0;
 const info = {
   llm: grab("LLM_MODEL"),
   embed: grab("EMBED_MODEL"),
   top_k: grab("TOP_K"),
   search_mode: grab("SEARCH_MODE"),
+  dataset: `HotpotQA-KO ${docCount.toLocaleString()}문단`,
 };
 writeFileSync(join(here, "../app/experiment-info.json"), JSON.stringify(info, null, 1));
 console.log("sample_questions + experiment-info 생성 완료:", info);

@@ -165,6 +165,7 @@ export default function Page() {
         <div className="env-chips" aria-label="실험 조건">
           <span className="chip">🧠 {expInfo.llm}</span>
           <span className="chip">🧲 {expInfo.embed}</span>
+          <span className="chip">🗂 {expInfo.dataset}</span>
           <span className="chip">📄 top-k {expInfo.top_k}</span>
         </div>
       </header>
