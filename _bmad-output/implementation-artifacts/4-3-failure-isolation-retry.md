@@ -4,7 +4,7 @@ baseline_commit: 54da4b4bddbab2a4642ea8549ed76f29513f9a20
 
 # Story 4.3: 실패 격리와 패널별 재시도
 
-Status: in-progress
+Status: done
 
 ## Acceptance Criteria
 
@@ -26,6 +26,17 @@ claude-fable-5
 
 ### Debug Log References
 
+- 검증 로그는 4.1 문서와 공통(빌드·SSR)·본 문서 노트 참조
+
 ### Completion Notes List
 
+- AC-1/2/3: 패널별 상태 머신·단일 재호출·error 토큰 구현.
+- AC-4(kill 시나리오): **API 수준 실검증 완료** — plain 강제 종료 후 3봇+UI 생존, basic 정상 응답 확인. 이 과정에서 run_all 상주 모드의 SIGCHLD 결함 발견·수정(위 리뷰 항목). 패널 UI의 시각 확인은 아침 리뷰.
+
 ### File List
+
+- comparison-ui/app/page.tsx / run_all.py(SIGCHLD 수정)
+
+## Change Log
+
+- 2026-07-07: 구현+리뷰 반영 완료. Status → done.

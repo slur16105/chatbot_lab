@@ -4,7 +4,7 @@ baseline_commit: 54da4b4bddbab2a4642ea8549ed76f29513f9a20
 
 # Story 4.4: 답변 상세 — 참조 문서·하위질문·재검색 배지
 
-Status: in-progress
+Status: done
 
 ## Acceptance Criteria
 
@@ -26,6 +26,16 @@ claude-fable-5
 
 ### Debug Log References
 
+- 검증 로그는 4.1 문서와 공통(빌드·SSR)·본 문서 노트 참조
+
 ### Completion Notes List
 
+- AC-1~4: 접기/펼치기(button+aria-expanded, 기본 접힘)·sub 말풍선·재검색 배지(0 숨김)·Plain 힌트 구현. 봉투 실데이터 연동은 4.2와 동일 경로 — 시각 확인 아침.
+
 ### File List
+
+- comparison-ui/app/page.tsx
+
+## Change Log
+
+- 2026-07-07: 구현+리뷰 반영 완료. Status → done.

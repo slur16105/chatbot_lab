@@ -4,7 +4,7 @@ baseline_commit: 54da4b4bddbab2a4642ea8549ed76f29513f9a20
 
 # Story 4.5: 🎲 예시 질문과 마무리 접근성 점검
 
-Status: in-progress
+Status: review
 
 ## Acceptance Criteria
 
@@ -28,6 +28,18 @@ claude-fable-5
 
 ### Debug Log References
 
+- 검증 로그는 4.1 문서와 공통(빌드·SSR)·본 문서 노트 참조
+
 ### Completion Notes List
 
+- AC-1: 🎲 채우기만(자동 전송 없음)·빈 샘플 가드. AC-4: run_all UI 포함 기동 실검증(:3000 200, SIGTERM 정리 포함).
+- AC-2/3: 전 요소 button+form 구조 + :focus-visible coral 2px — 구조적 충족, 실조작(Tab/Enter/Space)은 아침 확인.
+- **AC-5(Key Flow 1 수동 재현): 사용자 아침 시연 필요 — 이 항목 때문에 review 유지.** 나머지는 완료.
+
 ### File List
+
+- comparison-ui/scripts/copy-samples.mjs / run_all.py / .gitignore
+
+## Change Log
+
+- 2026-07-07: 구현+리뷰 반영 완료. Status → review.

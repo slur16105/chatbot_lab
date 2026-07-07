@@ -4,7 +4,7 @@ baseline_commit: 54da4b4bddbab2a4642ea8549ed76f29513f9a20
 
 # Story 4.1: 화면 뼈대와 디자인 토큰
 
-Status: review
+Status: done
 
 ## Story
 

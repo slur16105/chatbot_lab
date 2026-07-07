@@ -286,8 +286,10 @@ def main() -> int:
 
         tail = f" + UI — http://localhost:{UI_PORT}" if ui_started else " (UI 없음 — comparison-ui 미설치)"
         print(f"[run_all] 서버 4개{tail} · Ctrl-C로 전체 종료", flush=True)
-        signal.pause()  # Ctrl-C/SIGTERM 대기 (darwin/Unix 전용)
-        return 0
+        # signal.pause()는 자식 사망(SIGCHLD)에도 깨어나 전체를 내려버림 — FR-17(부분 격리 시연)과
+        # 정반대 동작이라 sleep 루프로 교체. 죽은 봇이 있어도 나머지는 계속 산다 (4.x 검증 중 발견한 결함)
+        while True:
+            time.sleep(60)
     except KeyboardInterrupt:
         return 0
     finally:
