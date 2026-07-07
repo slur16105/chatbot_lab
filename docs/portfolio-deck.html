@@ -24,14 +24,14 @@ body{font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;b
 .slide.active{display:flex}
 .slide .inner{max-width:1080px;width:100%}
 
-h1{font-size:clamp(36px,4.5vw,52px);font-weight:800;letter-spacing:-1px;line-height:1.25}
-h2{font-size:clamp(24px,2.8vw,34px);font-weight:800;letter-spacing:-.5px;margin-bottom:clamp(14px,2.5vh,28px);line-height:1.35}
+h1{font-size:clamp(48px,6vw,76px);font-weight:800;letter-spacing:-1.5px;line-height:1.2}
+h2{font-size:clamp(32px,4vw,50px);font-weight:800;letter-spacing:-1px;margin-bottom:clamp(16px,3vh,32px);line-height:1.3}
 h2 .em{color:var(--coral)}
-p.lead{font-size:clamp(15px,1.5vw,19px);line-height:1.8;color:var(--ink);max-width:820px;margin:0 auto}
-p.sub{font-size:15px;line-height:1.8;color:var(--ink2);max-width:820px;margin:14px auto 0}
-.kicker{display:inline-block;background:var(--chip);color:var(--ink2);border-radius:var(--r-full);padding:7px 16px;font-size:13px;font-weight:700;margin-bottom:22px}
+p.lead{font-size:clamp(18px,2vw,25px);line-height:1.7;color:var(--ink);max-width:920px;margin:0 auto}
+p.sub{font-size:clamp(15px,1.5vw,19px);line-height:1.75;color:var(--ink2);max-width:900px;margin:16px auto 0}
+.kicker{display:inline-block;background:var(--chip);color:var(--ink2);border-radius:var(--r-full);padding:9px 20px;font-size:15px;font-weight:700;margin-bottom:24px;letter-spacing:1px}
 
-.pill{display:inline-block;border-radius:var(--r-full);padding:6px 14px;font-size:13px;font-weight:700}
+.pill{display:inline-block;border-radius:var(--r-full);padding:9px 18px;font-size:16px;font-weight:700}
 .pill.coral{background:var(--coral-soft);color:#d05537}
 .pill.teal{background:var(--teal-soft);color:#1d8a7c}
 .pill.lav{background:var(--lavender-soft);color:#6a60d8}
@@ -40,14 +40,14 @@ p.sub{font-size:15px;line-height:1.8;color:var(--ink2);max-width:820px;margin:14
 .card{background:var(--panel);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:26px 28px;text-align:left}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
-.card h3{font-size:16px;font-weight:800;margin-bottom:10px;display:flex;align-items:center;gap:8px}
-.card p,.card li{font-size:14px;line-height:1.75;color:var(--ink)}
+.card h3{font-size:clamp(18px,1.8vw,22px);font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.card p,.card li{font-size:clamp(15px,1.6vw,18px);line-height:1.7;color:var(--ink)}
 .card ul{padding-left:18px}
-.card .muted{color:var(--ink2);font-size:12.5px}
+.card .muted{color:var(--ink2);font-size:14px}
 
 table{border-collapse:collapse;width:100%;background:var(--panel);border-radius:var(--r-md);overflow:hidden;box-shadow:var(--shadow)}
-th,td{padding:11px 14px;font-size:14.5px;text-align:center;border-bottom:1px solid var(--bubble)}
-th{background:var(--chip);font-weight:800;font-size:13px}
+th,td{padding:14px 18px;font-size:clamp(16px,1.7vw,19px);text-align:center;border-bottom:1px solid var(--bubble)}
+th{background:var(--chip);font-weight:800;font-size:clamp(14px,1.4vw,16px)}
 tr:last-child td{border-bottom:none}
 td.l,th.l{text-align:left}
 .win{font-weight:800;color:#1d8a7c}
@@ -56,24 +56,24 @@ td.l,th.l{text-align:left}
 /* ── 스탯 타일 ── */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .stat{background:var(--panel);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:20px 12px}
-.stat .n{font-size:38px;font-weight:800;letter-spacing:-1px}
-.stat .cap{font-size:12.5px;color:var(--ink2);margin-top:4px}
+.stat .n{font-size:clamp(42px,4.5vw,58px);font-weight:800;letter-spacing:-1.5px}
+.stat .cap{font-size:14.5px;color:var(--ink2);margin-top:6px}
 
 /* ── 막대 차트 (dataviz: 얇은 마크·4px 라운드 데이터끝·직접 라벨·은은한 그리드) ── */
 .chart{background:var(--panel);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:26px 30px 18px}
-.chart .ct{font-size:15px;font-weight:800;text-align:left;margin-bottom:4px}
-.chart .cs{font-size:12px;color:var(--ink2);text-align:left;margin-bottom:16px}
-.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;align-items:end;height:clamp(150px,24vh,230px);position:relative;margin-top:30px}
+.chart .ct{font-size:clamp(17px,1.8vw,21px);font-weight:800;text-align:left;margin-bottom:4px}
+.chart .cs{font-size:14px;color:var(--ink2);text-align:left;margin-bottom:16px}
+.bars{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;align-items:end;height:clamp(170px,28vh,260px);position:relative;margin-top:34px}
 .gridline .tick{position:absolute;left:-6px;top:-7px;transform:translateX(-100%);font-size:10px;color:var(--ink3)}
 .gridline{position:absolute;left:0;right:0;height:1px;background:var(--bubble)}
 .bar-w{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative;z-index:1}
 .bar{width:56px;border-radius:4px 4px 0 0;position:relative}
-.bar .v{position:absolute;top:-24px;left:50%;transform:translateX(-50%);font-size:15px;font-weight:800;color:var(--ink)}
-.bar .v.g{font-size:11px;color:var(--ink2);font-weight:700;top:-20px}
+.bar .v{position:absolute;top:-28px;left:50%;transform:translateX(-50%);font-size:19px;font-weight:800;color:var(--ink)}
+.bar .v.g{font-size:13px;color:var(--ink2);font-weight:700;top:-22px}
 .legend{display:flex;gap:14px;font-size:11px;color:var(--ink2);justify-content:flex-end;margin-bottom:6px}
 .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
-.bar-lab{margin-top:10px;font-size:12.5px;font-weight:700;color:var(--ink);display:flex;flex-direction:column;gap:2px}
-.bar-lab .t{font-size:10.5px;color:var(--ink2);font-weight:400}
+.bar-lab{margin-top:12px;font-size:15px;font-weight:700;color:var(--ink);display:flex;flex-direction:column;gap:2px}
+.bar-lab .t{font-size:12.5px;color:var(--ink2);font-weight:400}
 .b-plain{background:var(--c-plain)} .b-basic{background:var(--c-basic)}
 .b-chain{background:var(--c-chain)} .b-graph{background:var(--c-graph)}
 
@@ -87,14 +87,14 @@ td.l,th.l{text-align:left}
 .tl{background:var(--panel);border-radius:var(--r-lg);box-shadow:var(--shadow);padding:18px 18px 16px;border-top:5px solid var(--bubble)}
 .tl.e1{border-top-color:var(--c-plain)} .tl.e2{border-top-color:var(--c-basic)}
 .tl.e3{border-top-color:var(--c-chain)} .tl.e4{border-top-color:var(--c-graph)}
-.tl b{font-size:14.5px}
-.tl p{font-size:12.5px;color:var(--ink);line-height:1.7;margin-top:6px}
-.tl .muted{font-size:11px;color:var(--ink2)}
+.tl b{font-size:17px}
+.tl p{font-size:15px;color:var(--ink);line-height:1.65;margin-top:8px}
+.tl .muted{font-size:12.5px;color:var(--ink2)}
 
 /* 말풍선(대비 연출) */
-.bubble-demo{background:var(--bubble);border-radius:4px 18px 18px 18px;padding:14px 18px;font-size:14.5px;line-height:1.7;text-align:left}
+.bubble-demo{background:var(--bubble);border-radius:4px 18px 18px 18px;padding:18px 22px;font-size:clamp(16px,1.7vw,19px);line-height:1.7;text-align:left}
 .bubble-demo.best{background:var(--teal-soft)}
-.badge{display:inline-block;background:var(--teal);color:#fff;border-radius:var(--r-full);padding:5px 12px;font-size:11.5px;font-weight:700;margin-bottom:8px}
+.badge{display:inline-block;background:var(--teal);color:#fff;border-radius:var(--r-full);padding:7px 14px;font-size:14px;font-weight:700;margin-bottom:10px}
 
 /* ── 내비게이션 ── */
 .hud{position:fixed;bottom:22px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:14px;z-index:10}
@@ -135,8 +135,8 @@ td.l,th.l{text-align:left}
 <section class="slide"><div class="inner">
   <div class="kicker">WHY</div>
   <h2>모두가 LangGraph를 말한다.<br><span class="em">그런데 정말 필요한가?</span></h2>
-  <p class="lead">RAG 튜토리얼은 넘치지만 "단순한 방법 대비 <b>얼마나</b> 나아지는가"를 재는 글은 드뭅니다.<br>
-  그래서 같은 질문·같은 문서·같은 모델 위에 <b>아키텍처만 4단계로 바꿔가며</b> 직접 측정했습니다.</p>
+  <p class="lead">"단순한 방법 대비 <b>얼마나</b> 나아지는가"를 재는 글은 드뭅니다.<br>
+  그래서 조건을 고정하고 <b>아키텍처만 4단계로</b> 바꿔가며 직접 측정했습니다.</p>
   <div class="grid2" style="margin-top:30px">
     <div class="card"><h3>🎯 목표</h3><ul>
       <li>4단계 아키텍처를 같은 조건에서 구현·비교</li>
@@ -212,8 +212,8 @@ td.l,th.l{text-align:left}
     <div class="tl e4"><b>Epic 4 · 비교 UI</b><p>4패널 독립 도착·실패 격리·과정 시각화 (Next.js)</p><p class="muted">5 스토리</p></div>
   </div>
   <div class="card" style="margin-top:18px"><h3>🔁 스토리마다 반복한 사이클</h3>
-    <p>스펙 작성 → 구현 → <b>독립 AI 3인 적대적 코드 리뷰</b>(기억 차단) → 패치 → 재검증 → 커밋.
-    리뷰가 커밋 전에 차단한 치명·High 결함 <b>10+건</b> — "같은 질문 반복 시 500", "추적 파일 소멸", "봇 1개 죽으면 전체 종료" 등 전부 출시 전 발견.</p></div>
+    <p>스펙 → 구현 → <b>독립 AI 3인 적대적 리뷰</b> → 패치 → 재검증 → 커밋.<br>
+    커밋 전 차단한 치명·High 결함 <b>10+건</b> ("봇 1개 죽으면 전체 종료" 등)</p></div>
 </div></section>
 
 <!-- 7. 평가 방법 -->
@@ -269,18 +269,38 @@ td.l,th.l{text-align:left}
   </div>
 </div></section>
 
-<!-- 10. recall vs 정답률: 병목 발견 -->
+<!-- 10a. recall 개념 -->
+<section class="slide"><div class="inner">
+  <div class="kicker">METRIC</div>
+  <h2>지표 두 개면 <span class="em">병목이 보인다</span></h2>
+  <div class="grid2" style="max-width:900px;margin:0 auto">
+    <div class="card" style="text-align:center;padding:34px 24px">
+      <div style="font-size:52px;margin-bottom:10px">🛒</div>
+      <h3 style="justify-content:center;font-size:24px">recall = 장보기 점수</h3>
+      <p style="font-size:18px">답에 필요한 <b>근거 문서를<br>얼마나 찾아왔나</b> (회수율)</p>
+      <p class="muted" style="margin-top:10px">근거 2개 중 1개만 찾음 → 50%</p>
+    </div>
+    <div class="card" style="text-align:center;padding:34px 24px">
+      <div style="font-size:52px;margin-bottom:10px">🍳</div>
+      <h3 style="justify-content:center;font-size:24px">정답률 = 요리 점수</h3>
+      <p style="font-size:18px">찾아온 재료로 만든<br><b>최종 답이 맞았나</b></p>
+      <p class="muted" style="margin-top:10px">채점: 문자열 아닌 의미 동일성</p>
+    </div>
+  </div>
+  <p class="lead" style="margin-top:28px">재료를 잘 사와도 요리를 못 하면 밥상은 그대로 —<br>두 점수를 <b>나란히</b> 놓아야 어디가 문제인지 보입니다.</p>
+</div></section>
+
+<!-- 10b. 병목 발견 -->
 <section class="slide"><div class="inner">
   <div class="kicker">INSIGHT</div>
   <h2>장은 잘 봐오는데 <span class="em">요리가 안 된다</span></h2>
-  <table style="max-width:760px;margin:0 auto">
-    <tr><th class="l">봇</th><th>recall 🛒 (재료)</th><th>정답률 🍳 (요리)</th><th>시간·토큰</th></tr>
-    <tr><td class="l">📚 Basic RAG</td><td>85%</td><td>61%</td><td>3.3초 · 752</td></tr>
-    <tr><td class="l">🧭 LangGraph</td><td class="win">90%</td><td>61%</td><td class="lose">12.8초 · 6,176</td></tr>
+  <table style="max-width:860px;margin:0 auto">
+    <tr><th class="l">봇</th><th>🛒 recall</th><th>🍳 정답률</th><th>비용</th></tr>
+    <tr><td class="l">📚 Basic RAG</td><td>85%</td><td>61%</td><td>3.3초 · 752토큰</td></tr>
+    <tr><td class="l">🧭 LangGraph</td><td class="win">90%</td><td>61%</td><td class="lose">12.8초 · 6,176토큰</td></tr>
   </table>
-  <p class="lead" style="margin-top:26px">루프는 자기 일(검색 개선)을 해냈지만 — 8B 생성 모델이 그 재료를 답으로 조합하지 못했습니다.<br>
-  <b>병목이 검색이 아니라 생성</b>이라는 진단. 4배 비용의 투자처가 틀렸던 것.</p>
-  <p class="sub">문항 단위 분석: 둘 다 정답 62 · Basic만 5 · LangGraph만 4 — 거의 같은 문제를 맞히고 틀림</p>
+  <p class="lead" style="margin-top:28px">루프는 장보기를 개선했지만(85→90) 요리 점수는 그대로.<br>
+  진단: <b>병목은 검색이 아니라 생성(8B 모델)</b> — 4배 비용의 투자처가 틀렸던 것.</p>
 </div></section>
 
 <!-- 11. k=2 실험 -->
@@ -321,7 +341,7 @@ td.l,th.l{text-align:left}
 <section class="slide"><div class="inner">
   <div class="kicker">CONCLUSION</div>
   <h2><span class="em">조건이 도구를 결정한다</span></h2>
-  <div class="card" style="max-width:860px;margin:0 auto"><ul style="font-size:16px;line-height:2.1">
+  <div class="card" style="max-width:860px;margin:0 auto"><ul style="font-size:clamp(17px,1.9vw,21px);line-height:2.05">
     <li>1️⃣ 최대 격차는 <b>검색 유무</b> (24→61%) — 프레임워크 선택은 그다음 문제</li>
     <li>2️⃣ 재검색 루프(LangGraph)는 <b>첫 검색이 자주 실패하는 환경에서만</b> 밥값을 한다</li>
     <li>3️⃣ <b>생성 모델이 병목이면</b> 검색을 아무리 개선해도 정답률은 제자리</li>
@@ -349,13 +369,13 @@ td.l,th.l{text-align:left}
   <h2>기술보다 오래 남을 <span class="em">교훈들</span></h2>
   <div class="grid2">
     <div class="card"><h3>🔬 실험의 규율</h3><ul>
-      <li>측정 인프라에 먼저 투자 → 추가 실험이 30분짜리가 됨 (복리 효과)</li>
-      <li>예측을 실험 전에 명시 → 반증도 성과가 된다</li>
-      <li>벤치마크의 한계 인식 — 잘 정제된 데이터는 고급 기법의 차이를 지운다, gold도 틀릴 수 있다(시점 어긋남·아래첨자 소실)</li></ul></div>
+      <li>측정 인프라 선투자 → 추가 실험이 30분짜리로 (복리 효과)</li>
+      <li>예측을 먼저 쓰면 <b>반증도 성과</b>가 된다</li>
+      <li>벤치마크도 완벽하지 않다 — 시점 어긋남, 훼손된 gold</li></ul></div>
     <div class="card"><h3>🛠 엔지니어링의 규율</h3><ul>
-      <li>단일 정의 원칙이 실험 공정성과 유지보수를 동시에 지킴</li>
-      <li>기억 차단된 독립 리뷰가 작성자의 맹점을 뚫는다 — 자기 실수(추적 파일 소멸)까지 리뷰가 잡아냄</li>
-      <li>부정적 결과·한계·가정을 산출물에 명시 — 재현 가능성이 곧 신뢰</li></ul></div>
+      <li>단일 정의 원칙 = 공정성 + 유지보수</li>
+      <li>기억 차단된 독립 리뷰가 <b>작성자의 맹점</b>을 뚫는다</li>
+      <li>부정적 결과·한계를 산출물에 명시 — 그게 신뢰</li></ul></div>
   </div>
   <p class="sub">학습 기록 13절(recall이 뭔지부터 temporal mismatch까지) — docs/learning-notes-epic3.md</p>
 </div></section>
