@@ -68,7 +68,7 @@ development_status:
   3-4-report-graphs: done
   3-5-topk-contrast-experiment: done
   3-6-hybrid-search-experiment: done
-  epic-3-retrospective: optional
+  epic-3-retrospective: done
   epic-4: in-progress
   4-1-ui-skeleton-tokens: in-progress
   4-2-parallel-panels: in-progress
@@ -117,4 +117,16 @@ action_items:
   - epic: 2
     action: "Story 3.3 의미 동일성 루브릭 + 한국어 gold 명시"
     owner: "Story 3.3"
+    status: open
+  - epic: 3
+    action: "UI 시각 확인 + Key Flow 1 시연 재현"
+    owner: "Slur(아침)"
+    status: open
+  - epic: 3
+    action: "실험성 작업 시작 전 예상 소요 시간 고지"
+    owner: "Amelia"
+    status: open
+  - epic: 3
+    action: "장시간 프로세스 중단은 프로세스 그룹 신호로"
+    owner: "Amelia"
     status: open
