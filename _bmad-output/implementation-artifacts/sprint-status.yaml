@@ -69,13 +69,13 @@ development_status:
   3-5-topk-contrast-experiment: done
   3-6-hybrid-search-experiment: done
   epic-3-retrospective: done
-  epic-4: in-progress
+  epic-4: done
   4-1-ui-skeleton-tokens: done
   4-2-parallel-panels: done
   4-3-failure-isolation-retry: done
   4-4-answer-details: done
-  4-5-dice-accessibility: review
-  epic-4-retrospective: optional
+  4-5-dice-accessibility: done
+  epic-4-retrospective: done
 
 action_items:
   - epic: 1

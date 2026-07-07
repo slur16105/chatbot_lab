@@ -4,7 +4,7 @@ baseline_commit: 54da4b4bddbab2a4642ea8549ed76f29513f9a20
 
 # Story 4.5: 🎲 예시 질문과 마무리 접근성 점검
 
-Status: review
+Status: done
 
 ## Acceptance Criteria
 
@@ -34,12 +34,15 @@ claude-fable-5
 
 - AC-1: 🎲 채우기만(자동 전송 없음)·빈 샘플 가드. AC-4: run_all UI 포함 기동 실검증(:3000 200, SIGTERM 정리 포함).
 - AC-2/3: 전 요소 button+form 구조 + :focus-visible coral 2px — 구조적 충족, 실조작(Tab/Enter/Space)은 아침 확인.
-- **AC-5(Key Flow 1 수동 재현): 사용자 아침 시연 필요 — 이 항목 때문에 review 유지.** 나머지는 완료.
+- **AC-5 충족(2026-07-07)**: 사용자가 실제 시연 수행 — 스크린샷으로 4패널 독립 도착·재검색 배지·하위질문 말풍선·참조 문서 토글·지표 칩 전부 작동 확인. 시연 중 개선 2건 반영(🎲 검증 세트 교체, 헤더 실험 조건 칩).
 
 ### File List
 
 - comparison-ui/scripts/copy-samples.mjs / run_all.py / .gitignore
 
 ## Change Log
+
+- 2026-07-07: 사용자 시연 확인 + 개선 2건(예시 질문 교체·조건 칩) 반영. Status → done.
+
 
 - 2026-07-07: 구현+리뷰 반영 완료. Status → review.

@@ -2,6 +2,27 @@
 
 같은 질문에 대해 4가지 아키텍처(Plain → Basic RAG → LangChain RAG → LangGraph RAG)의 챗봇이 어떻게 다르게 답하는지 직접 비교하는 학습 프로젝트입니다. 상세 배경: `docs/idea.md`, 계획 문서: `_bmad-output/planning-artifacts/`.
 
+## 🏁 최종 결과 (2026-07 완결)
+
+HotpotQA 한국어 서브셋 110문항 × 4봇, llama3.1:8b(로컬) 기준. 채점: 상위 모델 의미 동일성(rubric v1).
+
+| 단계 | 정답률 | bridge(멀티홉) | recall | 응답시간(중앙) | 입력 토큰 |
+|---|---|---|---|---|---|
+| 1. Plain | 24% | **12%** | — | 0.8초 | 81 |
+| 2. Basic RAG | **61%** | 56% | 85% | 3.3초 | 752 |
+| 3. LangChain | 55% | 50% | 82% | 8.2초 | 1,912 |
+| 4. LangGraph | **61%** | 58% | **90%** | 12.8초 | 6,176 |
+
+**"어떤 프레임워크가 언제 필요한가"에 대한 데이터의 답:**
+
+1. **최대 격차는 프레임워크가 아니라 검색 유무** — 24%→61%. 특히 두 문서를 이어야 하는 bridge 질문에서 12%→56%.
+2. **고급 오케스트레이션(LangGraph)은 조건부 가치** — 기본 조건(k=4)에선 Basic과 동률이면서 4배 느림. 그러나 검색을 조인 대조 실험(top-k 2)에선 68%로 단독 선두 — **첫 검색이 자주 실패하는 환경에서만 루프가 밥값을 한다.**
+3. **생성 모델이 병목이면 검색 개선도 무력** — LangGraph recall 90%가 정답률로 전환되지 못함(8B 한계).
+4. **질문 분해(LangChain)는 이 데이터에서 어느 조건에서도 열세** — 8B가 만드는 하위질문 품질이 병목.
+5. (보너스) **순진한 하이브리드 검색은 역효과** — 무가중 RRF가 recall 82→71%로 악화. "하이브리드가 표준"은 튜닝된 하이브리드의 이야기.
+
+해석 주의: llama3.1:8b는 한국어 특화 모델이 아니며(NFR-5), 절대값이 아닌 **단계 간 상대 비교**로 읽어야 함. 상세 리포트·판정 표본: `shared/eval/results/` (재현: 아래 평가 절차). 학습 과정 기록: `docs/learning-notes-epic3.md` (13절).
+
 ## 실행 준비 (최초 1회)
 
 ### 1. Ollama 설치와 모델 내려받기
@@ -142,6 +163,16 @@ uv run python langgraph-rag-chatbot/smoke_test.py        # 스모크: 재검색�
 - 프롬프트는 전부 `shared/prompts/` 한 곳에 정의합니다(앱 로컬 프롬프트 금지).
 - 실험 조건(모델·temperature·프롬프트·top-k 등)은 `shared/config/experiment.py` 1곳에서만 정의합니다(공정성 원칙 NFR-1). 앱 코드에 값을 직접 쓰지 않습니다.
 - 포트 고정: plain 8001 / basic-rag 8002 / langchain-rag 8003 / langgraph-rag 8004 / UI 3000.
+
+## 평가 파이프라인 (재현 방법)
+
+```bash
+uv run python run_all.py                      # 별도 터미널: 4봇+UI 기동
+uv run python -m shared.eval.collect --limit 10   # 수집 (문항당 ~27초)
+# 채점: judge_prep으로 입력 생성 → Claude Code 세션에서 rubric.md 기준 채점 → judge_check 검증
+uv run python -m shared.eval.metrics          # recall·latency·tokens 집계
+uv run python -m shared.eval.report           # 비교 리포트 + 정답률 SVG
+```
 
 ## 폴더 구조
 
