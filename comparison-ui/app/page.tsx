@@ -5,6 +5,7 @@
 
 import { useCallback, useRef, useState } from "react";
 import samples from "./sample-questions.json";
+import expInfo from "./experiment-info.json"; // 빌드 시 experiment.py에서 추출 — 하드코딩 아님
 
 /* ── 봇 구성 — 포트는 아키텍처 AD-5 고정값 (UI는 HTTP로만 안다) ── */
 const BOTS = [
@@ -161,6 +162,11 @@ export default function Page() {
           🧪
         </div>
         <h1 className="title">chatbot_lab — RAG 비교 실험실</h1>
+        <div className="env-chips" aria-label="실험 조건">
+          <span className="chip">🧠 {expInfo.llm}</span>
+          <span className="chip">🧲 {expInfo.embed}</span>
+          <span className="chip">📄 top-k {expInfo.top_k}</span>
+        </div>
       </header>
 
       <main className="grid">

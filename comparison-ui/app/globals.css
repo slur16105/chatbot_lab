@@ -95,6 +95,12 @@ body {
   letter-spacing: -0.3px;
 }
 
+.env-chips {
+  margin-left: auto;   /* 헤더 우측 정렬 — 실험 조건 표시 (사용자 제안) */
+  display: flex;
+  gap: 6px;
+}
+
 .grid {
   flex: 1;
   display: grid;
