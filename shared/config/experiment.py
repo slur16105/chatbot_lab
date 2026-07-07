@@ -17,6 +17,7 @@ NUM_CTX = 8192                    # 컨텍스트 창 명시 — 서버 기본값
 
 # ── 검색 (RAG 3종 공통 — Story 2.2부터 사용)
 TOP_K = 4                         # match_documents 상위 k
+SEARCH_MODE = "semantic"          # "semantic" | "hybrid" — 3.6 실험 결과 semantic 유지(하이브리드는 무가중 RRF에서 열세)
 MAX_SUB_QUESTIONS = 4             # LangChain 분해 상한 — 검색 라운드 수 좌우 (FR-6)
 MAX_ITERATIONS = 3                # LangGraph 재검색 상한 (FR-7)
 

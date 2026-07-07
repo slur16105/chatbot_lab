@@ -44,3 +44,4 @@ Thumbs.db
 *.log
 shared/eval/results/*
 !shared/eval/results/.gitkeep
+comparison-ui/app/sample-questions.json

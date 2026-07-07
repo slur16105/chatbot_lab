@@ -59,3 +59,44 @@ begin
     limit match_count;
 end;
 $$;
+
+-- ── Story 3.6: 하이브리드 검색 (의미 + 라틴 고유명사 키워드, RRF 결합) ──
+-- 키워드 색인은 라틴 문자만 추출: 한국어 조사 문제('Guedes가'≠'Guedes')를 우회하고
+-- 고유명사 매칭에 집중하는 정직한 단순 구성 (형태소 분석기 미도입 — 학습 노트 §10).
+alter table documents add column if not exists fts tsvector
+  generated always as (
+    to_tsvector('simple', regexp_replace(coalesce(content,'') || ' ' || coalesce(metadata->>'title',''), '[^A-Za-z0-9]+', ' ', 'g'))
+  ) stored;
+
+create index if not exists documents_fts_idx on documents using gin(fts);
+
+-- 의미 상위 20 + 키워드 상위 20 → RRF(1/(50+rank)) 결합. query_text가 빈 문자열이면 의미 축만.
+create or replace function hybrid_match_documents(
+    query_embedding vector(1024),
+    query_text text,
+    match_count int default 4,
+    rrf_k int default 50
+) returns table (id bigint, content text, metadata jsonb, similarity float)
+language sql
+set search_path = ''
+as $$
+with semantic as (
+    select d.id, row_number() over (order by d.embedding operator(public.<=>) query_embedding) as rank
+    from public.documents d
+    order by d.embedding operator(public.<=>) query_embedding
+    limit 20
+), keyword as (
+    select d.id, row_number() over (order by pg_catalog.ts_rank(d.fts, q.tsq) desc) as rank
+    from public.documents d,
+         lateral (select pg_catalog.to_tsquery('simple'::pg_catalog.regconfig, query_text) as tsq) q
+    where query_text <> '' and d.fts operator(pg_catalog.@@) q.tsq
+    limit 20
+)
+select d.id, d.content, d.metadata,
+       (coalesce(1.0/(rrf_k + s.rank), 0) + coalesce(1.0/(rrf_k + k.rank), 0))::float as similarity
+from semantic s
+full outer join keyword k using (id)
+join public.documents d on d.id = coalesce(s.id, k.id)
+order by similarity desc
+limit match_count;
+$$;

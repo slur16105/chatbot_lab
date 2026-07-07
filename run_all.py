@@ -33,11 +33,14 @@ from shared.config.experiment import (
     PORT_LANGCHAIN_RAG,
     PORT_LANGGRAPH_RAG,
     PORT_PLAIN,
+    PORT_UI,
     TIMEOUT_S,
     TOP_K,
 )
 
 ROOT = Path(__file__).resolve().parent
+UI_DIR = ROOT / "comparison-ui"
+UI_PORT = PORT_UI  # AD-5 — 단일 정의 사용 (리뷰 반영)
 SERVERS = [  # (이름, uvicorn 모듈, 포트)
     ("plain", "plain_chatbot.main:app", PORT_PLAIN),
     ("basic", "basic_rag_chatbot.main:app", PORT_BASIC_RAG),
@@ -249,23 +252,60 @@ def main() -> int:
             if not wait_healthy(procs[name], port, name):
                 return 1
 
+        # 비교 UI 포함 기동 (Story 4.5, AR-11) — 스모크 모드에선 서버 4개만
+        ui_started = False
+        if not smoke_mode and (UI_DIR / "package.json").exists():
+            if port_in_use(UI_PORT):
+                print(f"❌ 포트 :{UI_PORT}(UI)가 이미 사용 중", file=sys.stderr)
+                return 1
+            try:
+                # 프로세스 그룹으로 띄워 SIGKILL 시에도 next dev 고아 방지 (리뷰 반영)
+                procs["ui"] = subprocess.Popen(["npm", "run", "dev"], cwd=UI_DIR, start_new_session=True)
+            except FileNotFoundError:
+                print("❌ npm을 찾을 수 없습니다 — Node.js 설치 확인", file=sys.stderr)
+                return 1
+            print(f"[run_all] comparison-ui :{UI_PORT} 기동 (pid {procs['ui'].pid})", flush=True)
+            # UI 헬스 대기 — 죽었으면 즉시 보고 (리뷰 반영)
+            for _ in range(60):
+                if procs["ui"].poll() is not None:
+                    print(f"❌ UI 프로세스 종료됨 (exit {procs['ui'].returncode}) — npm install 했는지 확인", file=sys.stderr)
+                    return 1
+                try:
+                    if httpx.get(f"http://localhost:{UI_PORT}/", timeout=2).status_code == 200:
+                        ui_started = True
+                        break
+                except httpx.HTTPError:
+                    pass
+                time.sleep(1)
+            if not ui_started:
+                print(f"❌ UI :{UI_PORT} 기동 실패(응답 없음)", file=sys.stderr)
+                return 1
+
         if smoke_mode:
             return smoke(procs)
 
-        print("[run_all] 4개 서버 가동 중 — Ctrl-C로 전체 종료", flush=True)
+        tail = f" + UI — http://localhost:{UI_PORT}" if ui_started else " (UI 없음 — comparison-ui 미설치)"
+        print(f"[run_all] 서버 4개{tail} · Ctrl-C로 전체 종료", flush=True)
         signal.pause()  # Ctrl-C/SIGTERM 대기 (darwin/Unix 전용)
         return 0
     except KeyboardInterrupt:
         return 0
     finally:
-        for proc in procs.values():
+        import os
+        for name, proc in procs.items():
             if proc.poll() is None:
                 proc.terminate()
-        for proc in procs.values():
+        for name, proc in procs.items():
             try:
                 proc.wait(timeout=10)
             except subprocess.TimeoutExpired:
-                proc.kill()
+                if name == "ui":  # npm 트리 전체 정리 — next dev 고아 방지 (리뷰 반영)
+                    try:
+                        os.killpg(os.getpgid(proc.pid), signal.SIGKILL)
+                    except (ProcessLookupError, PermissionError):
+                        proc.kill()
+                else:
+                    proc.kill()
         print("[run_all] 전체 종료", flush=True)
 
 

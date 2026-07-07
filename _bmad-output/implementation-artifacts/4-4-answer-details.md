@@ -1,0 +1,31 @@
+---
+baseline_commit: 54da4b4bddbab2a4642ea8549ed76f29513f9a20
+---
+
+# Story 4.4: 답변 상세 — 참조 문서·하위질문·재검색 배지
+
+Status: in-progress
+
+## Acceptance Criteria
+
+1. "📄 참조 문서 N건" 클릭 시 pill 펼침/접힘 — 기본 접힘, button+aria-expanded (UX-DR6)
+2. LangChain 패널 sub_questions sub 말풍선 (UX-DR7)
+3. LangGraph iterations>0 → "🔄 재검색 N회" 배지, 0이면 숨김 (UX-DR7)
+4. Plain 힌트 말풍선 (UX-DR4)
+
+## Dev Notes
+
+- 구현: page.tsx done 분기 — 배지는 답변 위(DESIGN: 과정이 먼저), best 말풍선은 langgraph.
+- 검증: 실봇 봉투로 SSR 아닌 CSR 동작 — 라이브 테스트에서 확인.
+
+## Dev Agent Record
+
+### Agent Model Used
+
+claude-fable-5
+
+### Debug Log References
+
+### Completion Notes List
+
+### File List

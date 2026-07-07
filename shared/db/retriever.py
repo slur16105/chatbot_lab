@@ -10,13 +10,14 @@ RAG 챗봇 3종(basic·langchain·langgraph)이 공용으로 쓰는 유일한 �
 RetrieverUnavailableError 로 승격 — 앱이 503으로 매핑한다.
 """
 
+import re
 from functools import lru_cache
 
 import httpx
 import ollama
 from supabase import ClientOptions, create_client
 
-from shared.config.experiment import EMBED_MODEL, TIMEOUT_S, TOP_K
+from shared.config.experiment import EMBED_MODEL, SEARCH_MODE, TIMEOUT_S, TOP_K
 from shared.config.settings import get_settings
 from shared.llm import get_ollama_client
 from shared.schema.envelope import Reference
@@ -50,19 +51,42 @@ def embed_question(question: str) -> list[float]:
     return embs[0]
 
 
+_LATIN = re.compile(r"[A-Za-z][A-Za-z0-9.&'-]*")
+
+
+def _keyword_query(question: str) -> str:
+    """질문에서 라틴 토큰(고유명사)만 추출해 OR tsquery 문자열로.
+
+    한국어 조사 문제('Guedes가'≠'Guedes')를 우회하는 정직한 단순 구성(형태소 분석기 미도입).
+    라틴 토큰이 없으면 빈 문자열 → SQL 쪽에서 키워드 축 자동 생략(의미 검색만).
+    """
+    tokens = [t.strip(".&'-") for t in _LATIN.findall(question)]
+    tokens = [t for t in dict.fromkeys(tokens) if len(t) >= 2]  # 중복 제거·1글자 제외
+    return " | ".join(tokens)
+
+
 def retrieve(question: str, k: int = TOP_K) -> list[Reference]:
-    """질문과 의미가 가까운 문단 상위 k개를 창고에서 가져온다.
+    """질문과 가까운 문단 상위 k개. SEARCH_MODE에 따라 의미 단독 또는 하이브리드(RRF).
 
     k 기본값(TOP_K)은 실험 조건(AD-6) — 재검색 로직(4단계) 외에는 바꾸지 말 것.
     """
     emb = embed_question(question)
     try:
-        rows = (
-            _supabase_client()
-            .rpc("match_documents", {"query_embedding": emb, "match_count": k})
-            .execute()
-            .data
-        ) or []  # data가 None으로 오는 경우 방어 (리뷰 반영)
+        if SEARCH_MODE == "hybrid":
+            rows = (
+                _supabase_client()
+                .rpc("hybrid_match_documents",
+                     {"query_embedding": emb, "query_text": _keyword_query(question), "match_count": k})
+                .execute()
+                .data
+            ) or []
+        else:
+            rows = (
+                _supabase_client()
+                .rpc("match_documents", {"query_embedding": emb, "match_count": k})
+                .execute()
+                .data
+            ) or []  # data가 None으로 오는 경우 방어 (리뷰 반영)
     except Exception as e:  # supabase-py는 자체 예외 계층이 얕음 — 검색 실패는 모두 창고 장애로 승격
         raise RetrieverUnavailableError(f"창고 검색 실패 — Supabase: {e}") from e
 

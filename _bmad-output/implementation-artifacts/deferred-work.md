@@ -42,3 +42,8 @@
 ## Deferred from: code review of 2-5 (2026-07-06)
 
 - run_all --smoke의 wall-clock 예산 부재 — 요청당 read 타임아웃 1,440초 × 순차 7요청이 이론상 수 시간까지 허용. 로컬 1인 실험실에선 수용(실측 ~2분). CI/자동화 도입 시 전체 예산 상한 추가.
+
+
+## Deferred from: Story 3.6 (2026-07-07)
+
+- 하이브리드 검색 튜닝 — 무가중 RRF는 열세로 판정(§12). 가중 RRF(의미 축 우선), 흔한 토큰 필터(IDF 컷), 리랭커 결합 시 재평가 가치 있음. 인프라(fts·hybrid_match_documents·SEARCH_MODE)는 보존됨.
